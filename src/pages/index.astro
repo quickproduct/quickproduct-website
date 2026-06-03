@@ -1,0 +1,764 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { products } from '../components/products';
+
+const stats = [
+	{ value: '6', label: 'Products live' },
+	{ value: '1', label: 'New launch / quarter' },
+	{ value: '100%', label: 'Open source' },
+	{ value: 'Solo', label: 'Built & maintained' }
+];
+
+const cadence = [
+	{
+		title: 'Current trends',
+		body: 'Each launch starts from what people are actually struggling with right now — not last year’s hype cycle.',
+		icon: 'M3 17l6-6 4 4 8-8M21 7v5h-5'
+	},
+	{
+		title: 'Consumer needs',
+		body: 'Real workflows and feedback shape scope. Tools ship small, useful, and free or open wherever possible.',
+		icon: 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM3 21v-1a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6v1'
+	},
+	{
+		title: 'Optimized stack',
+		body: 'A lean, modern toolchain per product — chosen for speed of iteration and near-zero operating cost.',
+		icon: 'M4 7h16M4 12h16M4 17h10'
+	},
+	{
+		title: 'Agentic AI',
+		body: 'AI agents accelerate research, scaffolding, and shipping — so one engineer can sustain a quarterly cadence.',
+		icon: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 21l-4.9 2.6.9-5.5-4-3.9 5.5-.8z'
+	}
+];
+
+const roadmap = [
+	{
+		tag: 'Shipped',
+		state: 'done',
+		title: 'The first six products',
+		body: 'QuickPrep, QuickATS, QuickGPT, QuickPulse, QuickSpin, and QuickHunt — career, AI, and DevOps tools, live today.'
+	},
+	{
+		tag: 'This quarter',
+		state: 'active',
+		title: 'Polish, docs & open contribution',
+		body: 'Hardening the existing six, publishing self-host guides, and opening up issues for community contribution.'
+	},
+	{
+		tag: 'Next quarter',
+		state: 'next',
+		title: 'Product #7 — chosen by trend + demand',
+		body: 'A new product, scoped from current trends and community signals, built with an agentic AI workflow.'
+	},
+	{
+		tag: 'Later',
+		state: 'future',
+		title: 'A connected ecosystem',
+		body: 'Shared accounts, cross-product workflows, and a unified MCP layer so the tools work better together.'
+	}
+];
+
+const experiences = [
+	{
+		role: 'Software Engineer',
+		domain: 'Healthcare',
+		domainColor: '#ef4444',
+		period: 'Oct 2025 – Present',
+		description: 'Building and maintaining medical panel systems, campaigning backend services, and Kubernetes-based microservices with CI/CD and TDD practices.',
+		achievements: [
+			'Managed Medical Panels — added new features and handled access rights.',
+			'Collaborated with Agentic AI to revamp the codebase and integrate APIs for medical document reviews.',
+			'Worked on Kubernetes-based microservices architecture with CI/CD pipelines following TDD practices.'
+		],
+		skills: ['PHP', 'Kubernetes', 'CI/CD', 'TDD', 'Agentic AI', 'REST APIs']
+	},
+	{
+		role: 'Software Developer – Backend',
+		domain: 'Fintech · Payments',
+		domainColor: '#3b82f6',
+		period: 'May 2024 – Oct 2025',
+		description: 'Led recharge payment product from scratch, refactored backend architecture, and optimized system performance for high-throughput bill payment flows.',
+		achievements: [
+			'Led the Scratch product of Recharge Payment, handling large request flows and integrating new features.',
+			'Refactored the entire backend architecture for recharge, utility, and bill payment services.',
+			'Optimized load time by 20% using query optimization, cache management, and design patterns.'
+		],
+		skills: ['PHP', 'Laravel', 'Redis', 'MySQL', 'Linux', 'Cache Management']
+	},
+	{
+		role: 'Software Developer – Backend',
+		domain: 'SaaS · Admin',
+		domainColor: '#8b5cf6',
+		period: 'Jan 2024 – Feb 2024',
+		description: 'Led SaaS application projects using Laravel Filament for a scalable admin panel, applying design patterns to improve performance and maintainability.',
+		achievements: [
+			'Led SaaS application projects with Laravel Filament for a scalable and performant admin panel.',
+			'Implemented design patterns for improved maintainability and performance.'
+		],
+		skills: ['PHP', 'Laravel', 'Filament', 'SaaS', 'Design Patterns']
+	},
+	{
+		role: 'Software Developer – Backend',
+		domain: 'Logistics · Cloud',
+		domainColor: '#10b981',
+		period: 'Jul 2021 – Dec 2023',
+		description: 'Contributed to onboarding, logistics integration, and push notification systems. Implemented RabbitMQ, Elasticsearch, Redis, and cloud storage solutions.',
+		achievements: [
+			'Implemented RabbitMQ from scratch, resolving fulfillment issues and increasing customer retention by 30%.',
+			'Maintained Elasticsearch panels for client issue resolution and ticket searches.',
+			'Implemented Wasabi cloud storage, cutting costs 80% compared to AWS S3.'
+		],
+		skills: ['PHP', 'RabbitMQ', 'Elasticsearch', 'Redis', 'AWS S3', 'Wasabi']
+	}
+];
+---
+
+<Layout title="QuickProduct — Build useful products, together." description="QuickProduct is a growing community of open-source, free, and limited-access tools — built and maintained solo by Suraj Shetty, with a new product every quarter powered by agentic AI." schemaType="person">
+	<Nav />
+
+	<!-- ===================== HERO ===================== -->
+	<section class="relative overflow-hidden px-5 pb-20 pt-16 sm:px-6 sm:pt-24 lg:pt-32">
+		<div class="qp-dotgrid pointer-events-none absolute inset-0"></div>
+
+		<div class="relative z-10 mx-auto max-w-7xl">
+			<div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+				<!-- Hero Text Content -->
+				<div class="text-left lg:col-span-7">
+					<div data-hero-badge class="inline-flex flex-wrap gap-2 text-xs font-semibold text-text-muted opacity-0 mb-6">
+						<span class="inline-flex items-center gap-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 px-3 py-1 text-brand-red">
+							<span class="relative flex h-2 w-2">
+								<span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-red opacity-75"></span>
+								<span class="relative inline-flex h-2 w-2 rounded-full bg-brand-red"></span>
+							</span>
+							Open Source
+						</span>
+						<span class="inline-flex items-center rounded-full bg-support-blue/10 border border-support-blue/20 px-3 py-1 text-support-blue">
+							Community Driven
+						</span>
+						<span class="inline-flex items-center rounded-full bg-bg-soft border border-border px-3 py-1 text-text-muted">
+							New Every Quarter
+						</span>
+					</div>
+
+					<h1 data-hero-title class="text-balance text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl text-text-primary opacity-0">
+						Build useful products, <span class="text-brand-red">together.</span>
+					</h1>
+
+					<p data-hero-subtitle class="mt-6 max-w-xl text-pretty text-base leading-relaxed text-text-muted sm:text-lg opacity-0">
+						QuickProduct is a community-driven open-source platform showcasing fast, functional tools across career, AI, and DevOps. Built in the open, maintained by experts, and powered by agentic AI.
+					</p>
+
+					<div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center opacity-0" data-hero-actions>
+						<a href="/products" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+							Explore the products
+							<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+						</a>
+						<a href="/contribute" class="inline-flex items-center justify-center gap-2 rounded-xl border border-support-blue/20 bg-surface px-6 py-3.5 text-sm font-semibold text-support-blue transition-colors hover:bg-support-blue/5 hover:border-support-blue/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-support-blue">
+							Join the community
+						</a>
+					</div>
+				</div>
+
+				<!-- Hero Visual / Mockup Card -->
+				<div class="lg:col-span-5 flex items-center justify-center lg:justify-end" data-hero-mockup>
+					<div class="qp-card w-full max-w-md p-6 bg-surface border border-border shadow-xl relative overflow-hidden transition-all hover:scale-[1.01]">
+						<div class="flex items-center justify-between border-b border-border pb-4 mb-4">
+							<div class="flex items-center gap-2">
+								<span class="h-2.5 w-2.5 rounded-full bg-brand-red"></span>
+								<span class="text-xs font-bold uppercase tracking-wider text-text-muted">Community Status</span>
+							</div>
+							<span class="text-[10px] font-mono bg-support-blue/10 border border-support-blue/25 px-2 py-0.5 rounded text-support-blue font-semibold">Active Releases</span>
+						</div>
+						
+						<div class="space-y-4">
+							<div class="grid grid-cols-2 gap-3">
+								<div class="bg-bg-soft border border-border rounded-xl p-3">
+									<div class="text-[11px] font-medium text-text-muted uppercase tracking-wider">Live Tools</div>
+									<div class="text-2xl font-extrabold text-text-primary mt-1">6 Projects</div>
+								</div>
+								<div class="bg-bg-soft border border-border rounded-xl p-3">
+									<div class="text-[11px] font-medium text-text-muted uppercase tracking-wider">Maintainers</div>
+									<div class="text-2xl font-extrabold text-text-primary mt-1">Solo + Org</div>
+								</div>
+							</div>
+							
+							<div class="bg-bg-soft border border-border rounded-xl p-3.5">
+								<div class="text-[11px] font-medium text-text-muted uppercase tracking-wider">Latest Update</div>
+								<div class="text-xs font-medium text-text-primary mt-1.5 leading-relaxed">
+									Released self-host docker compose configurations for <strong>QuickPrep</strong> and <strong>QuickPulse</strong>.
+								</div>
+							</div>
+
+							<div class="bg-bg-soft border border-border rounded-xl p-3.5 flex items-center justify-between gap-3">
+								<div>
+									<div class="text-[11px] font-medium text-text-muted uppercase tracking-wider">Next Release Cycle</div>
+									<div class="text-xs font-bold text-brand-red mt-1">Q3 2026 Launch</div>
+								</div>
+								<span class="flex h-2.5 w-2.5 relative">
+									<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-red opacity-75"></span>
+									<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+								</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Stats strip -->
+		<div class="relative z-10 mx-auto mt-20 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border/50 sm:grid-cols-4">
+			{stats.map((s) => (
+				<div class="bg-surface px-4 py-7 text-center transition-colors duration-200">
+					<div class="text-3xl font-extrabold tracking-tight text-brand-red">{s.value}</div>
+					<div class="mt-1 text-xs font-medium text-text-muted uppercase tracking-wider">{s.label}</div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- ===================== PRODUCTS ===================== -->
+	<section id="products" class="relative mx-auto max-w-7xl px-5 py-20 sm:px-6">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Featured Projects</h2>
+			<p class="mt-3 text-text-muted text-sm sm:text-base">
+				Open-source and free tools across AI, career, and DevOps — built for developers.
+			</p>
+		</div>
+
+		<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+			{products.slice(0, 3).map((p, i) => <ProductCard product={p} delay={i * 60} />)}
+		</div>
+
+		<div class="mt-12 text-center">
+			<a href="/products" class="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-3 text-sm font-semibold text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+				View all products
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+			</a>
+		</div>
+	</section>
+
+	<!-- ===================== CADENCE ===================== -->
+	<section id="cadence" class="relative overflow-hidden border-t border-border bg-bg-soft/40 px-5 py-20 sm:px-6">
+		<div class="relative z-10 mx-auto max-w-7xl">
+			<div class="mx-auto max-w-2xl text-center">
+				<span class="qp-chip">Every 3 months</span>
+				<h2 class="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">
+					Ecosystem engine: <span class="text-brand-red">new product every quarter</span>
+				</h2>
+				<p class="mt-3 text-text-muted text-sm sm:text-base">
+					QuickProduct is built around a predictable launch engine. Every quarter we deliver a new, production-grade tool designed in public around four core principles.
+				</p>
+			</div>
+
+			<div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				{cadence.map((c, i) => (
+					<div class="qp-card reveal p-6" data-delay={i * 70}>
+						<div class="flex h-11 w-11 items-center justify-center rounded-xl bg-bg-soft border border-border text-brand-red">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={c.icon} /></svg>
+						</div>
+						<h3 class="mt-4 font-bold text-text-primary">{c.title}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-text-muted">{c.body}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== EXPERIENCE ===================== -->
+	<section id="experience" class="relative mx-auto max-w-5xl px-5 py-20 sm:px-6 border-t border-border">
+		<div class="mx-auto max-w-2xl text-center">
+			<span class="qp-chip">Maintainer Profile</span>
+			<h2 class="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Professional Experience</h2>
+			<p class="mt-3 text-text-muted text-sm sm:text-base">
+				Backend engineering across microservices, payments, logistics, and healthcare.
+			</p>
+
+			<!-- Domain tab filters — clicking jumps to that card -->
+			<div class="mt-8 flex flex-wrap justify-center gap-2" id="experience-filters">
+				{experiences.map((exp, i) => (
+					<button
+						class="px-4 py-1.5 rounded-full text-xs font-semibold border transition-all duration-200 cursor-pointer focus-visible:outline-none"
+						data-index={i}
+						data-color={exp.domainColor}
+						style={i === 0
+							? `background-color:${exp.domainColor}20;color:${exp.domainColor};border-color:${exp.domainColor}60;`
+							: 'background-color:var(--color-surface,#fff);color:var(--color-text-muted,#888);border-color:var(--color-border,#e5e7eb);'}
+					>
+						{exp.domain}
+					</button>
+				))}
+			</div>
+		</div>
+
+		<!-- Carousel -->
+		<div class="mt-12 relative" id="exp-carousel">
+
+			<!-- Viewport: CSS-grid stacks all slides; overflow clips off-screen cards -->
+			<div class="overflow-hidden rounded-2xl" id="exp-viewport" style="display:grid;">
+				{experiences.map((exp, i) => (
+					<div
+						class="exp-slide transition-all duration-500 ease-in-out"
+						data-index={i}
+						data-color={exp.domainColor}
+						style={`grid-area:1/1;${i === 0
+							? 'opacity:1;transform:translateX(0%);'
+							: 'opacity:0;transform:translateX(100%);pointer-events:none;'}`}
+					>
+						<div
+							class="qp-card p-6 sm:p-8 bg-surface h-full"
+							style={`border-left:3px solid ${exp.domainColor};border-top:1px solid var(--color-border,#e5e7eb);border-right:1px solid var(--color-border,#e5e7eb);border-bottom:1px solid var(--color-border,#e5e7eb);`}
+						>
+							<!-- Domain badge + period -->
+							<div class="flex items-start justify-between gap-4 flex-wrap">
+								<span
+									class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold border"
+									style={`background-color:${exp.domainColor}18;color:${exp.domainColor};border-color:${exp.domainColor}50;`}
+								>
+									<span class="h-1.5 w-1.5 rounded-full shrink-0" style={`background-color:${exp.domainColor};`}></span>
+									{exp.domain}
+								</span>
+								<span class="qp-chip shrink-0">{exp.period}</span>
+							</div>
+
+							<!-- Role -->
+							<h3 class="mt-5 text-2xl font-extrabold text-text-primary tracking-tight">{exp.role}</h3>
+
+							<!-- Description -->
+							<p class="mt-3 text-sm text-text-muted leading-relaxed">{exp.description}</p>
+
+							<!-- Achievements -->
+							<ul class="mt-5 space-y-2.5">
+								{exp.achievements.map((ach) => (
+									<li class="flex items-start gap-2.5 text-xs text-text-muted leading-relaxed">
+										<svg class="h-4 w-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style={`color:${exp.domainColor};`}>
+											<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+										</svg>
+										<span>{ach}</span>
+									</li>
+								))}
+							</ul>
+
+							<!-- Skills -->
+							<div class="mt-6 flex flex-wrap gap-1.5 pt-4 border-t border-border">
+								{exp.skills.map((skill) => (
+									<span class="qp-chip text-[11px] px-2.5 py-0.5 bg-bg-soft border-border text-text-muted">{skill}</span>
+								))}
+							</div>
+						</div>
+					</div>
+				))}
+			</div>
+
+			<!-- Navigation: prev · dots · next -->
+			<div class="mt-6 flex items-center justify-between gap-4 px-1">
+				<button
+					id="exp-prev"
+					class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-text-muted hover:border-brand-red hover:text-brand-red transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+					aria-label="Previous experience"
+				>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+				</button>
+
+				<div class="flex items-center gap-2" id="exp-dots">
+					{experiences.map((exp, i) => (
+						<button
+							class="exp-dot rounded-full transition-all duration-300 cursor-pointer focus-visible:outline-none"
+							data-index={i}
+							data-color={exp.domainColor}
+							style={`height:8px;${i === 0
+								? `width:20px;background-color:${exp.domainColor};`
+								: 'width:8px;background-color:var(--color-border,#e5e7eb);'}`}
+							aria-label={`Go to slide ${i + 1}`}
+						></button>
+					))}
+				</div>
+
+				<button
+					id="exp-next"
+					class="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-text-muted hover:border-brand-red hover:text-brand-red transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+					aria-label="Next experience"
+				>
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+				</button>
+			</div>
+
+			<!-- Auto-advance progress bar (colour matches current domain) -->
+			<div class="mt-3 h-0.5 bg-border rounded-full overflow-hidden">
+				<div id="exp-progress" class="h-full rounded-full" style="width:0%;transition:none;background-color:#ef4444;"></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== ROADMAP ===================== -->
+	<section id="roadmap" class="relative mx-auto max-w-5xl px-5 py-20 sm:px-6 border-t border-border">
+		<div class="mx-auto max-w-2xl text-center">
+			<h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Ecosystem Roadmap</h2>
+			<p class="mt-3 text-text-muted text-sm sm:text-base">Where the ecosystem is headed — shipped, active, and what’s next.</p>
+		</div>
+
+		<ol class="relative mt-14 border-l border-border pl-8 sm:pl-10">
+			{roadmap.map((r, i) => (
+				<li class="reveal relative pb-10 last:pb-0" data-delay={i * 80}>
+					<span class={`absolute -left-[41px] sm:-left-[49px] flex h-5 w-5 items-center justify-center rounded-full ring-4 ring-bg ${r.state === 'done' ? 'bg-brand-red' : r.state === 'active' ? 'bg-support-blue' : 'bg-bg-soft border border-border'}`}>
+						{r.state === 'done' && (
+							<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+						)}
+						{r.state === 'active' && <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-white"></span>}
+					</span>
+					<div class="qp-card p-5">
+						<div class="flex items-center gap-2">
+							<span class={`badge ${r.state === 'done' ? 'badge-success' : r.state === 'active' ? 'badge-info' : 'badge-ghost'}`}>{r.tag}</span>
+						</div>
+						<h3 class="mt-3 font-bold text-text-primary">{r.title}</h3>
+						<p class="mt-1.5 text-sm leading-relaxed text-text-muted">{r.body}</p>
+					</div>
+				</li>
+			))}
+		</ol>
+	</section>
+
+	<!-- ===================== CONTACT FORM ===================== -->
+	<section id="contact" class="relative mx-auto max-w-4xl px-5 py-20 sm:px-6 border-t border-border">
+		<div class="mx-auto max-w-2xl text-center">
+			<span class="qp-chip">Contact Form</span>
+			<h2 class="mt-4 text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Let’s build together</h2>
+			<p class="mt-3 text-text-muted text-sm sm:text-base">
+				Interested in hiring, collaboration, or have feedback about the ecosystem? Send a message.
+			</p>
+		</div>
+
+		<div class="mt-12 qp-card relative p-8 sm:p-10 bg-surface border border-border shadow-md">
+			<!-- Success state overlay -->
+			<div id="contact-success" class="absolute inset-0 z-20 flex flex-col items-center justify-center p-8 text-center bg-surface/95 backdrop-blur-sm rounded-xl opacity-0 pointer-events-none transition-all duration-500">
+				<div class="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-600 border border-emerald-500/20 shadow-sm">
+					<svg class="h-8 w-8" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+					</svg>
+				</div>
+				<h3 class="mt-5 text-xl font-bold text-text-primary">Message sent successfully!</h3>
+				<p class="mt-2 text-sm text-text-muted max-w-xs">Thanks for reaching out! I will respond to your message shortly.</p>
+				<button id="contact-reset" class="mt-6 px-4 py-2.5 text-xs font-semibold text-support-blue border border-border rounded-lg hover:bg-bg-soft transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">Send another message</button>
+			</div>
+
+			<!-- Form fields -->
+			<form id="portfolio-contact-form" class="relative z-10 space-y-6">
+				<div class="grid gap-6 sm:grid-cols-2">
+					<div class="flex flex-col gap-1.5">
+						<label for="name" class="text-xs font-bold text-text-muted uppercase tracking-wider">Your Name</label>
+						<input 
+							type="text" 
+							id="name" 
+							name="name" 
+							required 
+							placeholder="Alex Mercer"
+							class="w-full rounded-xl bg-bg-soft border border-border px-4 py-3 text-sm text-text-primary placeholder-text-muted/60 focus:border-brand-red focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-red/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+						/>
+					</div>
+					<div class="flex flex-col gap-1.5">
+						<label for="email" class="text-xs font-bold text-text-muted uppercase tracking-wider">Email Address</label>
+						<input 
+							type="email" 
+							id="email" 
+							name="email" 
+							required 
+							placeholder="alex@company.com"
+							class="w-full rounded-xl bg-bg-soft border border-border px-4 py-3 text-sm text-text-primary placeholder-text-muted/60 focus:border-brand-red focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-red/10 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+						/>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-1.5">
+					<label for="topic" class="text-xs font-bold text-text-muted uppercase tracking-wider">Topic of Interest</label>
+					<div class="relative">
+						<select 
+							id="topic" 
+							name="topic" 
+							required 
+							class="w-full appearance-none rounded-xl bg-bg-soft border border-border px-4 py-3 text-sm text-text-primary focus:border-brand-red focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-red/10 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+						>
+							<option value="career" class="bg-surface">Hiring / Career Opportunities</option>
+							<option value="ai" class="bg-surface">AI Agents / RAG Collaboration</option>
+							<option value="devops" class="bg-surface">Cloud / DevOps Consulting</option>
+							<option value="general" class="bg-surface" selected>General Discussion</option>
+						</select>
+						<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-text-muted">
+							<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+						</div>
+					</div>
+				</div>
+
+				<div class="flex flex-col gap-1.5">
+					<label for="message" class="text-xs font-bold text-text-muted uppercase tracking-wider">Message</label>
+					<textarea 
+						id="message" 
+						name="message" 
+						required 
+						rows="4"
+						placeholder="Briefly describe your project or opportunity..."
+						class="w-full rounded-xl bg-bg-soft border border-border px-4 py-3 text-sm text-text-primary placeholder-text-muted/60 focus:border-brand-red focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand-red/10 transition-all resize-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+					></textarea>
+				</div>
+
+				<button 
+					type="submit" 
+					id="contact-submit"
+					class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover active:scale-[0.99] transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+				>
+					<span id="submit-text">Send Message</span>
+					<svg id="submit-spinner" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
+						<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+						<path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+					</svg>
+				</button>
+			</form>
+		</div>
+	</section>
+
+	<!-- ===================== COMMUNITY CTA ===================== -->
+	<section class="relative px-5 pb-24 sm:px-6">
+		<div class="qp-card reveal relative mx-auto max-w-5xl overflow-hidden p-10 text-center sm:p-16 border border-border">
+			<div class="relative z-10">
+				<h2 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">Build the ecosystem with us</h2>
+				<p class="mx-auto mt-3 max-w-xl text-text-muted text-sm sm:text-base">
+					QuickProduct is open source and community-driven. Your stars, issue submissions, and pull requests directly guide our roadmap.
+				</p>
+				<div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+					<a href="https://github.com/surajshetty" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+						Star on GitHub
+					</a>
+					<a href="/contribute" class="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 py-3 text-sm font-semibold text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+						Read guidelines
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<Footer />
+
+	<script>
+		import { animate } from 'motion';
+
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		function setupExperienceCarousel() {
+			// Guard against double-init (e.g. Vite HMR re-running the script)
+			const viewport = document.getElementById('exp-viewport');
+			if (!viewport || viewport.dataset.carouselReady) return;
+			viewport.dataset.carouselReady = '1';
+
+			const slides      = document.querySelectorAll<HTMLElement>('.exp-slide');
+			const dots        = document.querySelectorAll<HTMLButtonElement>('.exp-dot');
+			const filterBtns  = document.querySelectorAll<HTMLButtonElement>('#experience-filters button');
+			const prevBtn     = document.getElementById('exp-prev') as HTMLButtonElement | null;
+			const nextBtn     = document.getElementById('exp-next') as HTMLButtonElement | null;
+			const progressBar = document.getElementById('exp-progress') as HTMLElement | null;
+			const carousel    = document.getElementById('exp-carousel');
+
+			if (!slides.length) return;
+
+			let current  = 0;
+			let autoTimer: ReturnType<typeof setInterval> | null = null;
+			let progTimer: ReturnType<typeof setInterval> | null = null;
+			let progVal  = 0;
+			const AUTO_MS   = 5000;
+			const TICK_MS   = 50;
+			const STEP      = (100 / AUTO_MS) * TICK_MS;
+			const colors    = [...slides].map(s => s.dataset.color ?? '#ef4444');
+
+			function goTo(index: number, dir: 'next' | 'prev') {
+				if (index === current || index < 0 || index >= slides.length) return;
+
+				const out = slides[current] as HTMLElement;
+				const inn = slides[index]  as HTMLElement;
+
+				// Snap incoming to its off-screen start position (no animation)
+				inn.style.transition = 'none';
+				inn.style.transform  = dir === 'next' ? 'translateX(100%)' : 'translateX(-100%)';
+				inn.style.opacity    = '0';
+				inn.style.pointerEvents = 'none';
+
+				// Double rAF ensures the browser paints the snap before the transition
+				requestAnimationFrame(() => requestAnimationFrame(() => {
+					const dur = 'transform 480ms cubic-bezier(.4,0,.2,1), opacity 480ms ease';
+					out.style.transition    = dur;
+					out.style.transform     = dir === 'next' ? 'translateX(-100%)' : 'translateX(100%)';
+					out.style.opacity       = '0';
+					out.style.pointerEvents = 'none';
+
+					inn.style.transition    = dur;
+					inn.style.transform     = 'translateX(0%)';
+					inn.style.opacity       = '1';
+					inn.style.pointerEvents = '';
+				}));
+
+				current = index;
+				syncNav();
+				resetProgress();
+			}
+
+			function navigate(dir: 'next' | 'prev') {
+				const idx = dir === 'next'
+					? (current + 1) % slides.length
+					: (current - 1 + slides.length) % slides.length;
+				goTo(idx, dir);
+			}
+
+			function syncNav() {
+				const color = colors[current];
+
+				// Dots: active = wide pill in domain colour
+				dots.forEach((dot, i) => {
+					dot.style.backgroundColor = i === current ? colors[i] : '';
+					dot.style.width = i === current ? '20px' : '8px';
+				});
+
+				// Filter tabs: active = tinted domain colour
+				filterBtns.forEach((btn, i) => {
+					const c = btn.dataset.color ?? '#ef4444';
+					if (i === current) {
+						btn.style.backgroundColor = c + '20';
+						btn.style.color           = c;
+						btn.style.borderColor     = c + '60';
+					} else {
+						btn.style.backgroundColor = '';
+						btn.style.color           = '';
+						btn.style.borderColor     = '';
+					}
+				});
+
+				// Progress bar colour
+				if (progressBar) progressBar.style.backgroundColor = color;
+			}
+
+			function resetProgress() {
+				if (progTimer) clearInterval(progTimer);
+				progVal = 0;
+				if (progressBar) { progressBar.style.transition = 'none'; progressBar.style.width = '0%'; }
+				progTimer = setInterval(() => {
+					progVal = Math.min(progVal + STEP, 100);
+					if (progressBar) progressBar.style.width = progVal + '%';
+					if (progVal >= 100 && progTimer) clearInterval(progTimer);
+				}, TICK_MS);
+			}
+
+			function startAuto() {
+				stopAuto();
+				resetProgress();
+				autoTimer = setInterval(() => navigate('next'), AUTO_MS);
+			}
+
+			function stopAuto() {
+				if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+				if (progTimer) { clearInterval(progTimer);  progTimer  = null; }
+			}
+
+			prevBtn?.addEventListener('click', () => { stopAuto(); navigate('prev'); startAuto(); });
+			nextBtn?.addEventListener('click', () => { stopAuto(); navigate('next'); startAuto(); });
+
+			dots.forEach((dot, i) => dot.addEventListener('click', () => {
+				stopAuto(); goTo(i, i > current ? 'next' : 'prev'); startAuto();
+			}));
+
+			filterBtns.forEach((btn, i) => btn.addEventListener('click', () => {
+				stopAuto(); goTo(i, i > current ? 'next' : 'prev'); startAuto();
+			}));
+
+			// Pause auto-advance while hovering
+			carousel?.addEventListener('mouseenter', stopAuto);
+			carousel?.addEventListener('mouseleave', startAuto);
+
+			// Touch swipe support
+			let touchX = 0;
+			carousel?.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; stopAuto(); }, { passive: true });
+			carousel?.addEventListener('touchend',   e => {
+				const diff = touchX - e.changedTouches[0].clientX;
+				if (Math.abs(diff) > 50) navigate(diff > 0 ? 'next' : 'prev');
+				startAuto();
+			});
+
+			syncNav();
+			startAuto();
+		}
+
+		function setupContactForm() {
+			const form = document.getElementById('portfolio-contact-form') as HTMLFormElement | null;
+			const successOverlay = document.getElementById('contact-success');
+			const resetBtn = document.getElementById('contact-reset');
+			const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+			const submitText = document.getElementById('submit-text');
+			const submitSpinner = document.getElementById('submit-spinner');
+			
+			if (!form || !successOverlay || !resetBtn || !submitBtn) return;
+			
+			form.addEventListener('submit', (e) => {
+				e.preventDefault();
+				
+				submitBtn.disabled = true;
+				if (submitText) submitText.textContent = 'Sending...';
+				if (submitSpinner) submitSpinner.classList.remove('hidden');
+				
+				// Mock network submission delay
+				setTimeout(() => {
+					successOverlay.classList.remove('opacity-0', 'pointer-events-none');
+					successOverlay.classList.add('opacity-100', 'pointer-events-auto');
+					form.reset();
+					
+					submitBtn.disabled = false;
+					if (submitText) submitText.textContent = 'Send Message';
+					if (submitSpinner) submitSpinner.classList.add('hidden');
+				}, 1000);
+			});
+			
+			resetBtn.addEventListener('click', () => {
+				successOverlay.classList.remove('opacity-100', 'pointer-events-auto');
+				successOverlay.classList.add('opacity-0', 'pointer-events-none');
+			});
+		}
+
+		document.addEventListener('astro:page-load', () => {
+			setupExperienceCarousel();
+			setupContactForm();
+
+			if (reduce) {
+				const heroBadge = document.querySelector('[data-hero-badge]');
+				const heroTitle = document.querySelector('[data-hero-title]');
+				const heroSubtitle = document.querySelector('[data-hero-subtitle]');
+				const heroActions = document.querySelector('[data-hero-actions]');
+				const heroMockup = document.querySelector('[data-hero-mockup]');
+				if (heroBadge) (heroBadge as HTMLElement).style.opacity = '1';
+				if (heroTitle) (heroTitle as HTMLElement).style.opacity = '1';
+				if (heroSubtitle) (heroSubtitle as HTMLElement).style.opacity = '1';
+				if (heroActions) (heroActions as HTMLElement).style.opacity = '1';
+				if (heroMockup) (heroMockup as HTMLElement).style.opacity = '1';
+				return;
+			}
+			
+			const heroBadge = document.querySelector('[data-hero-badge]');
+			const heroTitle = document.querySelector('[data-hero-title]');
+			const heroSubtitle = document.querySelector('[data-hero-subtitle]');
+			const heroActions = document.querySelector('[data-hero-actions]');
+			const heroMockup = document.querySelector('[data-hero-mockup]');
+			
+			if (heroBadge) {
+				animate(heroBadge, { opacity: [0, 1], y: [10, 0] }, { duration: 0.5 });
+			}
+			if (heroTitle) {
+				animate(heroTitle, { opacity: [0, 1], y: [20, 0] }, { delay: 0.1, duration: 0.6, easing: 'ease-out' });
+			}
+			if (heroSubtitle) {
+				animate(heroSubtitle, { opacity: [0, 1], y: [15, 0] }, { delay: 0.2, duration: 0.6, easing: 'ease-out' });
+			}
+			if (heroActions) {
+				animate(heroActions, { opacity: [0, 1], y: [12, 0] }, { delay: 0.3, duration: 0.6, easing: 'ease-out' });
+			}
+			if (heroMockup) {
+				animate(heroMockup, { opacity: [0, 1], x: [20, 0] }, { delay: 0.25, duration: 0.7, easing: 'ease-out' });
+			}
+		});
+	</script>
+</Layout>

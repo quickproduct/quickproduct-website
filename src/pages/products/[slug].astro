@@ -1,0 +1,204 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { products, STATUS_BADGE } from '../../components/products';
+
+export function getStaticPaths() {
+	return products.map((product) => ({
+		params: { slug: product.slug },
+		props: { product }
+	}));
+}
+
+const { product } = Astro.props;
+const related = products.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+// Dynamic product specific details for senior engineering brand validation
+const installCommands: Record<string, string> = {
+	quickprep: 'docker run -d --name quickprep -p 8080:80 -v quickprep_data:/app/data surajshetty/quickprep:latest',
+	quickats: 'docker run -d --name quickats -p 8000:8000 -e GROQ_API_KEY=your_key_here surajshetty/quickats:latest',
+	quickgpt: 'docker run -d --name quickgpt -p 3000:3000 -v quickgpt_index:/index surajshetty/quickgpt:latest',
+	quickpulse: 'docker run -d --name quickpulse -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock surajshetty/quickpulse:latest',
+	quickspin: 'npx -y quickspin@latest init',
+	quickhunt: 'docker run -d --name quickhunt -p 8000:8000 -e REDIS_URL=redis://redis:6379 surajshetty/quickhunt:latest'
+};
+
+const architectures: Record<string, string> = {
+	quickprep: 'Built with Symfony 7 for enterprise backend domain-driven structure, routing, and job events. Employs a React UI for single-page responsiveness, Celery/Redis for scheduling, and Groq integrations to extract email attachment details into PostgreSQL schemas.',
+	quickats: 'Engineered as a FastAPI microservice utilizing LangGraph to design and supervise step-by-step resume parsing agents. Resumes are indexed in pgvector and matched against job descriptions using cosine-similarity keyword searches.',
+	quickgpt: 'Designed for strict data privacy. Runs a local FastAPI RAG backend with Ollama for offline embeddings (e.g., all-minilm) and LLM inference (e.g., llama3). Stores document vector embeddings locally in pgvector and caches chat histories in Redis.',
+	quickpulse: 'A lightweight Go binary daemon designed for near-zero CPU/Memory overhead on host VPS deployments. Interacts directly with Docker engine sockets and Kubernetes metrics APIs, streaming real-time statistics to a Svelte frontend via secure WebSockets.',
+	quickspin: 'A cloud orchestration engine composed of a robust Go command-line tool, an Model Context Protocol (MCP) server that empowers LLM coding agents to spawn microservices, and a React console showing active cluster states.',
+	quickhunt: 'An automated web scraper worker pipeline. Employs Celery, Redis, and Playwright under FastAPI to scrape portals, extract verification data from HR contacts, draft optimized letters with Groq, and log execution details to a Next.js dashboard.'
+};
+
+const installCommand = installCommands[product.slug] || `npm install -g @surajshetty/${product.slug}`;
+const architectureDesc = architectures[product.slug] || 'Comprehensive microservices architecture designed with production defaults, automated diagnostics, and optimized caching rules.';
+const repoURL = `https://github.com/surajshetty/${product.slug}`;
+---
+
+<Layout title={`${product.name} — QuickProduct`} description={product.summary} schemaType="software" product={product}>
+	<Nav />
+
+	<!-- ===================== HERO ===================== -->
+	<section class="relative overflow-hidden px-5 pb-12 pt-12 sm:px-6 sm:pt-16">
+		<div class="qp-dotgrid pointer-events-none absolute inset-0"></div>
+
+		<div class="relative z-10 mx-auto max-w-4xl">
+			<a href="/products" class="inline-flex items-center gap-1.5 text-sm text-text-muted transition-colors hover:text-brand-red rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+				All products
+			</a>
+
+			<div class="mt-8 flex flex-col items-start gap-5 sm:flex-row sm:items-center">
+				<div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-bg-soft border border-border text-brand-red shadow-sm">
+					<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={product.icon} /></svg>
+				</div>
+				<div>
+					<div class="flex flex-wrap items-center gap-3">
+						<h1 class="text-3xl font-bold tracking-tight text-text-primary sm:text-4xl">{product.name}</h1>
+						<span class={`badge ${STATUS_BADGE[product.status]}`}>{product.status}</span>
+						<span class="qp-chip">{product.category}</span>
+					</div>
+					{product.alias && <p class="mt-1 text-sm text-text-muted">Also known as {product.alias}</p>}
+				</div>
+			</div>
+
+			<p class="mt-6 max-w-2xl text-pretty text-base leading-relaxed text-text-muted sm:text-lg">{product.summary}</p>
+
+			<!-- Installation command terminal -->
+			<div class="mt-8 qp-card bg-surface border border-border max-w-2xl overflow-hidden shadow-sm">
+				<div class="flex items-center justify-between px-4 py-2.5 border-b border-border bg-bg-soft select-none">
+					<div class="flex items-center gap-1.5">
+						<span class="h-2.5 w-2.5 rounded-full bg-brand-red/70"></span>
+						<span class="h-2.5 w-2.5 rounded-full bg-support-blue/60"></span>
+						<span class="h-2.5 w-2.5 rounded-full bg-text-muted/40"></span>
+					</div>
+					<span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">quick-install</span>
+				</div>
+				<div class="p-4 flex items-center justify-between gap-4 font-mono text-xs text-text-primary leading-relaxed bg-bg-soft/20">
+					<code class="break-all select-all font-mono font-medium text-text-primary">{installCommand}</code>
+					<button 
+						id="copy-btn" 
+						data-command={installCommand}
+						class="flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-text-muted hover:text-text-primary bg-surface border border-border hover:border-brand-red/30 rounded-lg transition-all cursor-pointer select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+					>
+						<span id="copy-text">Copy</span>
+						<svg id="copy-icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+							<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+							<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+						</svg>
+						<svg id="check-icon" class="hidden text-emerald-600" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+						</svg>
+					</button>
+				</div>
+			</div>
+
+			<div class="mt-8 flex flex-wrap gap-3.5">
+				<a href={repoURL} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-brand-red px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" /></svg>
+					View source
+				</a>
+				<a href="#" class="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-semibold text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+					Live demo
+					<span class="qp-chip ml-1">Coming soon</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== FEATURES + STACK ===================== -->
+	<section class="mx-auto max-w-4xl px-5 py-12 sm:px-6">
+		<div class="grid gap-8 md:grid-cols-[1.5fr_1fr]">
+			<!-- Features & Architecture -->
+			<div class="reveal flex flex-col gap-8">
+				<div>
+					<h2 class="text-xl font-bold tracking-tight text-text-primary">What it does</h2>
+					<ul class="mt-5 space-y-3">
+						{product.features.map((f) => (
+							<li class="flex items-start gap-3">
+								<span class="mt-1 flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full text-brand-red bg-brand-red/10">
+									<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+								</span>
+								<span class="text-sm leading-relaxed text-text-muted font-normal">{f}</span>
+							</li>
+						))}
+					</ul>
+				</div>
+				
+				<div class="pt-6 border-t border-border">
+					<h2 class="text-xl font-bold tracking-tight text-text-primary">System Architecture</h2>
+					<p class="mt-4 text-sm leading-relaxed text-text-muted font-normal">{architectureDesc}</p>
+				</div>
+			</div>
+
+			<!-- Stack & Access -->
+			<div class="reveal flex flex-col gap-6" data-delay="80">
+				<div>
+					<h2 class="text-xl font-bold tracking-tight text-text-primary">Tech stack</h2>
+					<div class="mt-5 flex flex-wrap gap-2">
+						{product.stack.map((s) => <span class="qp-chip">{s}</span>)}
+					</div>
+				</div>
+				
+				<div class="qp-card p-5">
+					<p class="text-xs uppercase tracking-wider text-text-muted font-bold">Access Tier</p>
+					<p class="mt-1.5 font-bold text-text-primary">{product.status}</p>
+					<p class="mt-2 text-sm leading-relaxed text-text-muted">
+						{product.status === 'Open Source' && 'Free, open-source, and self-hostable. Clone it, run it, contribute back.'}
+						{product.status === 'Free + Pro' && 'Free to start, with an optional Pro tier for unlimited usage.'}
+						{product.status === 'Limited Access' && 'Currently in limited-access early preview — request access to try it.'}
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- ===================== RELATED ===================== -->
+	<section class="mx-auto max-w-7xl border-t border-border px-5 py-16 sm:px-6">
+		<h2 class="text-xl font-bold tracking-tight text-text-primary">More from QuickProduct</h2>
+		<div class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+			{related.map((p, i) => <ProductCard product={p} delay={i * 60} />)}
+		</div>
+	</section>
+
+	<Footer />
+
+	<script>
+		function setupCopyButton() {
+			const copyBtn = document.getElementById('copy-btn');
+			if (!copyBtn) return;
+			
+			copyBtn.addEventListener('click', () => {
+				const cmd = copyBtn.getAttribute('data-command') || '';
+				navigator.clipboard.writeText(cmd).then(() => {
+					const copyText = document.getElementById('copy-text');
+					const copyIcon = document.getElementById('copy-icon');
+					const checkIcon = document.getElementById('check-icon');
+					
+					if (copyText && copyIcon && checkIcon) {
+						copyText.textContent = 'Copied!';
+						copyIcon.classList.add('hidden');
+						checkIcon.classList.remove('hidden');
+						copyBtn.classList.add('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-700');
+						
+						setTimeout(() => {
+							copyText.textContent = 'Copy';
+							copyIcon.classList.remove('hidden');
+							checkIcon.classList.add('hidden');
+							copyBtn.classList.remove('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-700');
+						}, 2000);
+					}
+				}).catch(err => {
+					console.error('Failed to copy to clipboard', err);
+				});
+			});
+		}
+
+		// Run copy button binder across ViewTransitions loading hook
+		document.addEventListener('astro:page-load', setupCopyButton);
+	</script>
+</Layout>

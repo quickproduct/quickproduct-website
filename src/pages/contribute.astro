@@ -1,0 +1,110 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const steps = [
+	{
+		number: '01',
+		title: 'Find an Issue',
+		desc: 'Look for issue cards on GitHub marked with "good first issue" or "help wanted" to find lightweight entrypoints.'
+	},
+	{
+		number: '02',
+		title: 'Fork & Develop',
+		desc: 'Fork the repository and create your feature branch. Ensure all code fits the existing ESLint and prettier specs.'
+	},
+	{
+		number: '03',
+		title: 'Verify Build',
+		desc: 'Run tests and test compile builds locally before sending. Our CI will automatically validate coding rules.'
+	},
+	{
+		number: '04',
+		title: 'Submit Pull Request',
+		desc: 'Describe your changes clearly in the PR template. A maintainer will review your branch within a few days.'
+	}
+];
+---
+
+<Layout title="Contribute — QuickProduct" description="Contribution guidelines, Code of Conduct, and developer instructions for the QuickProduct open-source community.">
+	<Nav />
+
+	<section class="relative overflow-hidden px-5 py-12 sm:px-6 sm:py-16">
+		<div class="qp-dotgrid pointer-events-none absolute inset-0"></div>
+		
+		<div class="relative z-10 mx-auto max-w-7xl text-center">
+			<span class="qp-chip">Join Us</span>
+			<h1 class="mt-4 text-4xl font-extrabold tracking-tight text-text-primary sm:text-5xl">Contribute to the Ecosystem</h1>
+			<p class="mt-3 text-text-muted max-w-2xl mx-auto text-sm sm:text-base">
+				We welcome all contributors. Whether you are fixing grammatical errors in documentation, writing automated tests, or coding full-stack features, you are helping build better tools.
+			</p>
+		</div>
+	</section>
+
+	<!-- Steps -->
+	<section class="mx-auto max-w-7xl px-5 py-12 sm:px-6 border-t border-border">
+		<div class="max-w-2xl mx-auto text-center mb-12">
+			<h2 class="text-2xl font-bold tracking-tight text-text-primary">Contribution Workflow</h2>
+			<p class="mt-2 text-text-muted text-sm">Follow these four steps to successfully land your change in our repositories.</p>
+		</div>
+
+		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 max-w-7xl mx-auto">
+			{steps.map((s) => (
+				<div class="qp-card p-6 border border-border bg-surface shadow-sm relative">
+					<span class="absolute right-4 top-4 text-3xl font-black text-brand-red/10 select-none font-mono">{s.number}</span>
+					<h3 class="font-bold text-text-primary text-base border-b border-border pb-2.5 mb-3">{s.title}</h3>
+					<p class="text-xs sm:text-sm text-text-muted leading-relaxed">{s.desc}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- Early Testing & QA -->
+	<section id="test" class="mx-auto max-w-4xl px-5 py-16 sm:px-6 border-t border-border">
+		<div class="grid gap-8 md:grid-cols-[1fr_1.5fr] items-center">
+			<div>
+				<h2 class="text-2xl font-bold tracking-tight text-text-primary">Early Testing</h2>
+				<p class="mt-3 text-xs sm:text-sm text-text-muted leading-relaxed">
+					Not a programmer? You can still make a huge impact by testing our release candidates. Testers spin up pre-release builds and submit bug audits.
+				</p>
+				<p class="mt-2 text-xs text-text-muted">
+					Interested? Simply open a new issue labeled <strong>"Tester Request"</strong> on our main board.
+				</p>
+			</div>
+			
+			<div class="qp-card p-6 bg-bg-soft/40 border border-border space-y-4">
+				<h3 class="font-bold text-text-primary text-base">Tester Guidelines</h3>
+				<ul class="space-y-3">
+					<li class="flex items-start gap-2.5 text-xs text-text-muted leading-relaxed">
+						<svg class="h-4 w-4 shrink-0 text-brand-red mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+						<span>Report all visual flaws or layout shift anomalies on mobile displays.</span>
+					</li>
+					<li class="flex items-start gap-2.5 text-xs text-text-muted leading-relaxed">
+						<svg class="h-4 w-4 shrink-0 text-brand-red mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+						<span>Verify Docker containers deploy with zero terminal warnings on startup.</span>
+					</li>
+					<li class="flex items-start gap-2.5 text-xs text-text-muted leading-relaxed">
+						<svg class="h-4 w-4 shrink-0 text-brand-red mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+						<span>Test keyboard focus visibility and screen reader landmarks.</span>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<!-- Code of Conduct -->
+	<section class="mx-auto max-w-4xl px-5 py-16 sm:px-6 border-t border-border text-center">
+		<div class="max-w-2xl mx-auto">
+			<h2 class="text-2xl font-bold tracking-tight text-text-primary">Code of Conduct</h2>
+			<p class="mt-4 text-xs sm:text-sm text-text-muted leading-relaxed">
+				We are committed to providing a welcoming, harassment-free environment for everyone. By participating in this project, you agree to abide by our Code of Conduct: show respect to fellow maintainers, write constructive feedback, and focus on collaborative coding.
+			</p>
+			<p class="mt-4 text-xs text-text-muted font-semibold">
+				Report any incidents directly to the core maintainers via contact forms.
+			</p>
+		</div>
+	</section>
+
+	<Footer />
+</Layout>

@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props {
+	title?: string;
+	description?: string;
+	schemaType?: 'person' | 'software';
+	product?: {
+		name: string;
+		summary: string;
+		category: string;
+		status: string;
+		stack: string[];
+	};
+}
+
+const {
+	title = 'QuickProduct — An open ecosystem of fast, useful products',
+	description = 'QuickProduct is a growing community of open-source, free, and limited-access tools — built solo by Suraj Shetty, with a new product every quarter powered by agentic AI.',
+	schemaType = 'person',
+	product
+} = Astro.props;
+
+const canonicalURL = Astro.url.href;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow" />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph -->
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<title>{title}</title>
+
+		<!-- Structured Schema JSON-LD -->
+		{
+			schemaType === 'software' && product ? (
+				<script type="application/ld+json" is:inline set:html={JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "SoftwareApplication",
+					"name": product.name,
+					"description": product.summary,
+					"applicationCategory": product.category === 'AI' ? 'BusinessApplication' : product.category === 'DevOps' ? 'DeveloperApplication' : 'UtilityApplication',
+					"operatingSystem": "All",
+					"offers": {
+						"@type": "Offer",
+						"price": "0",
+						"priceCurrency": "USD"
+					}
+				})} />
+			) : (
+				<script type="application/ld+json" is:inline set:html={JSON.stringify({
+					"@context": "https://schema.org",
+					"@type": "ProfilePage",
+					"mainEntity": {
+						"@type": "Person",
+						"name": "Suraj Shetty",
+						"jobTitle": "Senior Software Engineer",
+						"url": canonicalURL,
+						"knowsAbout": ["Software Engineering", "Frontend Architecture", "AI Agents", "React", "Astro", "Node.js", "System Design"],
+						"sameAs": [
+							"https://github.com/surajshetty"
+						]
+					}
+				})} />
+			)
+		}
+
+		<!-- Set .js as early as possible and initialize light/dark theme preference -->
+		<script is:inline>
+			document.documentElement.classList.add('js');
+			(function() {
+				const theme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+				if (theme === 'dark') {
+					document.documentElement.classList.add('dark');
+				} else {
+					document.documentElement.classList.remove('dark');
+				}
+			})();
+		</script>
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<ClientRouter />
+	</head>
+	<body class="bg-bg text-text-primary antialiased selection:bg-brand-red/10 transition-colors duration-200">
+		<slot />
+
+		<script>
+			// Scroll-reveal: progressive enhancement shared across all pages.
+			const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+			function bindReveal() {
+				const els = document.querySelectorAll<HTMLElement>('.reveal:not(.is-visible)');
+				if (reduce) {
+					els.forEach((el) => el.classList.add('is-visible'));
+					return;
+				}
+				const io = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								const el = entry.target as HTMLElement;
+								const delay = Number(el.dataset.delay ?? 0);
+								window.setTimeout(() => el.classList.add('is-visible'), delay);
+								io.unobserve(el);
+							}
+						});
+					},
+					{ threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+				);
+				els.forEach((el) => io.observe(el));
+			}
+
+			document.addEventListener('astro:page-load', bindReveal);
+		</script>
+	</body>
+</html>

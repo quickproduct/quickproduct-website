@@ -1,0 +1,239 @@
+---
+// Sticky, blurred top navigation shared across pages.
+const links = [
+	{ label: 'Products', href: '/products' },
+	{ label: 'Roadmap', href: '/roadmap' },
+	{ label: 'Community', href: '/community' },
+	{ label: 'Docs', href: '/docs' },
+	{ label: 'Contribute', href: '/contribute' }
+];
+---
+
+<header class="sticky top-0 z-50 w-full border-b border-border bg-surface/80 backdrop-blur-md transition-colors duration-200">
+	<div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6">
+		<!-- Brand -->
+		<a href="/" class="group flex items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2" aria-label="QuickProduct home">
+			<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-sm font-black text-white shadow-sm transition-transform group-hover:scale-105">
+				Q
+			</span>
+			<span class="text-[15px] font-bold tracking-tight text-text-primary">
+				Quick<span class="text-brand-red transition-colors group-hover:text-brand-red-hover">Product</span>
+			</span>
+		</a>
+
+		<!-- Desktop links -->
+		<nav class="hidden items-center gap-6 text-sm text-text-muted md:flex">
+			{
+				links.map((l) => (
+					<a href={l.href} class="transition-colors hover:text-brand-red font-medium rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-4">
+						{l.label}
+					</a>
+				))
+			}
+		</nav>
+
+		<!-- CTA + theme toggle + mobile menu toggle -->
+		<div class="flex items-center gap-3">
+			<!-- Theme Toggle Button -->
+			<button
+				id="theme-toggle"
+				class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-muted hover:bg-bg-soft hover:text-text-primary transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+				aria-label="Toggle theme"
+			>
+				<!-- Sun Icon (visible in dark mode) -->
+				<svg id="theme-toggle-light-icon" class="hidden h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<circle cx="12" cy="12" r="4"></circle>
+					<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+				</svg>
+				<!-- Moon Icon (visible in light mode) -->
+				<svg id="theme-toggle-dark-icon" class="hidden h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+				</svg>
+			</button>
+
+			<a
+				href="https://github.com/surajshetty"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="hidden items-center gap-2 rounded-lg border border-border bg-surface px-3.5 py-2 text-sm font-medium text-text-primary transition-colors hover:bg-bg-soft sm:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+			>
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
+				</svg>
+				GitHub
+			</a>
+			<a
+				href="/products"
+				class="inline-flex items-center rounded-lg bg-brand-red px-3.5 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+			>
+				Explore
+			</a>
+
+			<!-- Mobile Menu Button -->
+			<button
+				id="mobile-menu-toggle"
+				class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-muted hover:bg-bg-soft hover:text-text-primary md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red focus-visible:ring-offset-2"
+				aria-expanded="false"
+				aria-controls="mobile-menu"
+				aria-label="Toggle menu"
+			>
+				<svg id="hamburger-icon" class="block h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="4" x2="20" y1="12" y2="12"></line>
+					<line x1="4" x2="20" y1="6" y2="6"></line>
+					<line x1="4" x2="20" y1="18" y2="18"></line>
+				</svg>
+				<svg id="close-icon" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="18" x2="6" y1="6" y2="18"></line>
+					<line x1="6" x2="18" y1="6" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+	</div>
+</header>
+
+<!-- Mobile Navigation Drawer Overlay -->
+<div
+	id="mobile-menu"
+	class="fixed inset-y-0 right-0 z-50 w-full max-w-[280px] transform translate-x-full border-l border-border bg-surface/95 backdrop-blur-md transition-transform duration-300 ease-out md:hidden shadow-xl flex flex-col"
+	aria-hidden="true"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Mobile Navigation"
+>
+	<div class="flex h-16 items-center justify-between px-5 border-b border-border shrink-0">
+		<a href="/" class="flex items-center gap-2.5" id="mobile-menu-brand">
+			<span class="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-red text-sm font-black text-white">Q</span>
+			<span class="text-[15px] font-bold tracking-tight text-text-primary">Quick<span class="text-brand-red font-bold">Product</span></span>
+		</a>
+		<button
+			id="mobile-menu-close"
+			class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border text-text-muted hover:bg-bg-soft hover:text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+			aria-label="Close menu"
+		>
+			<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+				<line x1="18" x2="6" y1="6" y2="18"></line>
+				<line x1="6" x2="18" y1="6" y2="18"></line>
+			</svg>
+		</button>
+	</div>
+	
+	<!-- Drawer Navigation Links -->
+	<nav class="flex flex-col gap-1 p-4 text-base font-medium text-text-muted overflow-y-auto">
+		{
+			links.map((l) => (
+				<a href={l.href} class="mobile-nav-link flex items-center justify-between rounded-xl px-4 py-3 hover:bg-bg-soft hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+					<span>{l.label}</span>
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-text-muted"><path d="M9 18l6-6-6-6"/></svg>
+				</a>
+			))
+		}
+		
+		<div class="mt-4 border-t border-border pt-5 flex flex-col gap-3">
+			<a
+				href="https://github.com/surajshetty"
+				target="_blank"
+				rel="noopener noreferrer"
+				class="flex items-center justify-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+			>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+					<path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
+				</svg>
+				GitHub
+			</a>
+		</div>
+	</nav>
+</div>
+
+<!-- Drawer Backdrop -->
+<div id="mobile-menu-backdrop" class="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 md:hidden" aria-hidden="true"></div>
+
+<script>
+	function setupMobileMenu() {
+		const toggleBtn = document.getElementById('mobile-menu-toggle');
+		const closeBtn = document.getElementById('mobile-menu-close');
+		const menu = document.getElementById('mobile-menu');
+		const backdrop = document.getElementById('mobile-menu-backdrop');
+		const hamburgerIcon = document.getElementById('hamburger-icon');
+		const closeIcon = document.getElementById('close-icon');
+		const navLinks = document.querySelectorAll('.mobile-nav-link');
+
+		if (!toggleBtn || !menu || !backdrop || !hamburgerIcon || !closeIcon) return;
+
+		function openMenu() {
+			menu.classList.remove('translate-x-full');
+			backdrop.classList.remove('opacity-0', 'pointer-events-none');
+			backdrop.classList.add('opacity-100', 'pointer-events-auto');
+			toggleBtn.setAttribute('aria-expanded', 'true');
+			menu.setAttribute('aria-hidden', 'false');
+			hamburgerIcon.classList.replace('block', 'hidden');
+			closeIcon.classList.replace('hidden', 'block');
+			document.body.style.overflow = 'hidden';
+		}
+
+		function closeMenu() {
+			menu.classList.add('translate-x-full');
+			backdrop.classList.remove('opacity-100', 'pointer-events-auto');
+			backdrop.classList.add('opacity-0', 'pointer-events-none');
+			toggleBtn.setAttribute('aria-expanded', 'false');
+			menu.setAttribute('aria-hidden', 'true');
+			hamburgerIcon.classList.replace('hidden', 'block');
+			closeIcon.classList.replace('block', 'hidden');
+			document.body.style.overflow = '';
+		}
+
+		toggleBtn.addEventListener('click', () => {
+			const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+			if (isExpanded) {
+				closeMenu();
+			} else {
+				openMenu();
+			}
+		});
+
+		closeBtn.addEventListener('click', closeMenu);
+		backdrop.addEventListener('click', closeMenu);
+
+		navLinks.forEach((link) => {
+			link.addEventListener('click', closeMenu);
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+				closeMenu();
+			}
+		});
+	}
+
+	function setupThemeToggle() {
+		const toggleBtn = document.getElementById('theme-toggle');
+		if (!toggleBtn) return;
+
+		const lightIcon = document.getElementById('theme-toggle-light-icon');
+		const darkIcon = document.getElementById('theme-toggle-dark-icon');
+
+		function updateIcons() {
+			const isDark = document.documentElement.classList.contains('dark');
+			if (isDark) {
+				lightIcon?.classList.remove('hidden');
+				darkIcon?.classList.add('hidden');
+			} else {
+				lightIcon?.classList.add('hidden');
+				darkIcon?.classList.remove('hidden');
+			}
+		}
+
+		updateIcons();
+
+		toggleBtn.addEventListener('click', () => {
+			const isDark = document.documentElement.classList.toggle('dark');
+			localStorage.setItem('theme', isDark ? 'dark' : 'light');
+			updateIcons();
+		});
+	}
+
+	// Connect hooks across Astro ClientRouter transitions
+	document.addEventListener('astro:page-load', () => {
+		setupMobileMenu();
+		setupThemeToggle();
+	});
+</script>

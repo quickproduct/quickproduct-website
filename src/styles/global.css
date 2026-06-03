@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+	themes: false;
+}
+
+:root {
+	--bg: #F8FAFC;
+	--bg-soft: #F1F5F9;
+	--surface: #FFFFFF;
+	--surface-elevated: #F8FAFC;
+	--text-primary: #0F172A;
+	--text-muted: #64748B;
+	--border: #E2E8F0;
+	--brand-red: #C81E1E;
+	--brand-red-hover: #A81414;
+	--support-blue: #2563EB;
+	--support-blue-hover: #1D4ED8;
+	
+	--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+	--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+	--shadow-md: 0 8px 16px -2px rgba(15, 23, 42, 0.06), 0 4px 6px -1px rgba(15, 23, 42, 0.02);
+	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+	--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+	
+	color-scheme: light;
+}
+
+html.dark {
+	--bg: #0A0F16;
+	--bg-soft: #0E1420;
+	--surface: #111827;
+	--surface-elevated: #172033;
+	--text-primary: #F8FAFC;
+	--text-muted: #94A3B8;
+	--border: #243244;
+	--brand-red: #C81E1E;
+	--brand-red-hover: #E02424;
+	--support-blue: #2563EB;
+	--support-blue-hover: #3B82F6;
+	
+	--shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.5);
+	--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+	--shadow-md: 0 8px 16px -2px rgba(0, 0, 0, 0.4), 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+	--shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+	--shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+	
+	color-scheme: dark;
+}
+
+@theme {
+	--color-bg: var(--bg);
+	--color-bg-soft: var(--bg-soft);
+	--color-surface: var(--surface);
+	--color-surface-elevated: var(--surface-elevated);
+	--color-text-primary: var(--text-primary);
+	--color-text-muted: var(--text-muted);
+	--color-border-theme: var(--border);
+	--color-brand-red: var(--brand-red);
+	--color-brand-red-hover: var(--brand-red-hover);
+	--color-support-blue: var(--support-blue);
+	--color-support-blue-hover: var(--support-blue-hover);
+}
+
+@layer base {
+	a:focus-visible,
+	button:focus-visible,
+	input:focus-visible,
+	textarea:focus-visible,
+	select:focus-visible,
+	[role="button"]:focus-visible {
+		outline: 2px solid var(--brand-red);
+		outline-offset: 4px;
+	}
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	font-family: 'Inter', system-ui, -apple-system, sans-serif;
+	background-color: var(--bg);
+	color: var(--text-primary);
+	overflow-x: hidden;
+	-webkit-font-smoothing: antialiased;
+	transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Premium scrollbars */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+::-webkit-scrollbar-track {
+	background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+	background: var(--border);
+	border-radius: 9999px;
+	transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--brand-red);
+}
+
+/* Brand utilities */
+.qp-card {
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 0.75rem; /* rounded-xl */
+	box-shadow: var(--shadow-sm);
+	transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+}
+.qp-card:hover {
+	transform: translateY(-2px);
+	border-color: var(--brand-red);
+	box-shadow: var(--shadow-md);
+}
+
+.qp-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.25rem 0.75rem;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	border-radius: 9999px;
+	background-color: var(--bg-soft);
+	border: 1px solid var(--border);
+	color: var(--text-muted);
+	font-family: 'JetBrains Mono', ui-monospace, monospace;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Dotted grid backdrop */
+.qp-dotgrid {
+	background-image: radial-gradient(circle at center, var(--border) 1px, transparent 1px);
+	background-size: 24px 24px;
+	-webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 80%);
+	mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 80%);
+	opacity: 0.6;
+}
+html.dark .qp-dotgrid {
+	opacity: 0.15;
+}
+
+/* Scroll reveal classes */
+.js .reveal {
+	opacity: 0;
+	transform: translateY(16px);
+}
+.js .reveal.is-visible {
+	opacity: 1;
+	transform: none;
+	transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.js .reveal,
+	.js .reveal.is-visible {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
+}
+
+/* Redesigned DaisyUI badges to match the open-source color system */
+.badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 1.25rem;
+	padding-left: 0.5rem;
+	padding-right: 0.5rem;
+	font-size: 0.72rem;
+	font-weight: 600;
+	border-radius: 9999px;
+	border-width: 1px;
+}
+.badge-success {
+	background-color: rgba(200, 30, 30, 0.08);
+	border-color: rgba(200, 30, 30, 0.2);
+	color: var(--brand-red);
+}
+.badge-info {
+	background-color: rgba(37, 99, 235, 0.08);
+	border-color: rgba(37, 99, 235, 0.2);
+	color: var(--support-blue);
+}
+.badge-warning {
+	background-color: var(--bg-soft);
+	border-color: var(--border);
+	color: var(--text-muted);
+}
+.badge-ghost {
+	background-color: transparent;
+	border-color: var(--border);
+	color: var(--text-muted);
+}

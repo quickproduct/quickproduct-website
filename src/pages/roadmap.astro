@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { products } from '../components/products';
+
+const cycles = [
+	{
+		quarter: 'Q2 2026',
+		status: 'Active Focus',
+		badge: 'badge-info',
+		title: 'Ecosystem Documentation & Self-Hosting',
+		desc: 'Focus is on hardening our existing 6 projects, writing exhaustive setup docs, and creating single-command docker compose deployments.',
+		bullets: [
+			'Write installation docs for all databases (PostgreSQL, pgvector, Redis)',
+			'Publish Docker Compose configurations for offline, self-hosted deployment',
+			'Establish contribution guidelines and Code of Conduct templates',
+			'Integrate light/dark mode UI standard templates across all project frontends'
+		]
+	},
+	{
+		quarter: 'Q3 2026',
+		status: 'Planning',
+		badge: 'badge-warning',
+		title: 'Ecosystem Project #7 — Candidate Selection',
+		desc: 'Project #7 will be chosen based on community polls and developer signals. Current candidates focus on automation tooling.',
+		bullets: [
+			'Open candidate polling issues on GitHub (e.g. personal finance dashboard, API client)',
+			'Prototype scaffolding using next-gen agentic templates',
+			'Design system synchronization'
+		]
+	},
+	{
+		quarter: 'Q4 2026 & Beyond',
+		status: 'Future Vision',
+		badge: 'badge-ghost',
+		title: 'Connected Workflows & Unified MCP Layer',
+		desc: 'Long term goals concentrate on connecting individual tools into a seamless ecosystem with shared schemas and cross-product agents.',
+		bullets: [
+			'Shared workspace schemas (e.g. importing ATS jobs straight into interview calendar)',
+			'A unified Model Context Protocol (MCP) server for local IDE coding agents',
+			'Ecosystem accounts for shared authentication and sync'
+		]
+	}
+];
+---
+
+<Layout title="Ecosystem Roadmap — QuickProduct" description="Follow the development schedule and release cycles of the QuickProduct open-source projects.">
+	<Nav />
+
+	<section class="relative overflow-hidden px-5 py-12 sm:px-6 sm:py-16">
+		<div class="qp-dotgrid pointer-events-none absolute inset-0"></div>
+		
+		<div class="relative z-10 mx-auto max-w-7xl text-center">
+			<span class="qp-chip">Project Timeline</span>
+			<h1 class="mt-4 text-4xl font-extrabold tracking-tight text-text-primary sm:text-5xl">Ecosystem Roadmap</h1>
+			<p class="mt-3 text-text-muted max-w-2xl mx-auto text-sm sm:text-base">
+				Track what we have built, what we are currently polishing, and help choose the projects slated for future quarters.
+			</p>
+		</div>
+	</section>
+
+	<!-- Shipped History -->
+	<section class="mx-auto max-w-5xl px-5 py-12 sm:px-6 border-t border-border">
+		<div class="grid gap-12 lg:grid-cols-12">
+			<!-- Left column - explanation -->
+			<div class="lg:col-span-4 space-y-4">
+				<h2 class="text-2xl font-bold tracking-tight text-text-primary">Shipped History</h2>
+				<p class="text-text-muted leading-relaxed text-sm">
+					We have shipped 6 unique utilities in consecutive quarters since early 2025. These are stable, running, and open to code improvements.
+				</p>
+				<div class="pt-4 border-t border-border/60">
+					<a href="/products" class="text-sm font-bold text-support-blue hover:text-support-blue-hover inline-flex items-center gap-1.5">
+						Browse shipped products
+						<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+					</a>
+				</div>
+			</div>
+
+			<!-- Right column - list of shipped projects -->
+			<div class="lg:col-span-8 grid gap-4 sm:grid-cols-2">
+				{products.map((p) => (
+					<a href={`/products/${p.slug}`} class="qp-card p-5 hover:border-brand-red flex flex-col justify-between">
+						<div>
+							<div class="flex items-center justify-between border-b border-border pb-2.5 mb-3">
+								<span class="font-bold text-text-primary text-sm">{p.name}</span>
+								<span class="badge badge-success text-[10px]">Shipped</span>
+							</div>
+							<p class="text-xs text-text-muted leading-relaxed">{p.tagline}</p>
+						</div>
+						<div class="mt-4 flex flex-wrap gap-1">
+							{p.stack.slice(0, 3).map((s) => (
+								<span class="text-[9px] px-2 py-0.5 rounded bg-bg-soft border border-border text-text-muted font-mono">{s}</span>
+							))}
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- Development Cycles -->
+	<section class="mx-auto max-w-4xl px-5 py-16 sm:px-6 border-t border-border">
+		<h2 class="text-2xl font-bold tracking-tight text-text-primary text-center mb-12">Development Cycles</h2>
+
+		<div class="relative border-l border-border pl-6 sm:pl-8 space-y-12 max-w-2xl mx-auto">
+			{cycles.map((c) => (
+				<div class="relative">
+					<!-- Timeline point -->
+					<span class={`absolute -left-[31px] sm:-left-[39px] flex h-4 w-4 items-center justify-center rounded-full ring-4 ring-bg ${c.status === 'Active Focus' ? 'bg-brand-red animate-pulse' : c.status === 'Planning' ? 'bg-support-blue' : 'bg-bg-soft border border-border'}`}>
+					</span>
+					
+					<div>
+						<div class="flex flex-wrap items-center gap-2.5">
+							<span class="text-xs font-bold uppercase tracking-wider text-text-muted">{c.quarter}</span>
+							<span class={`badge ${c.badge} text-[10px]`}>{c.status}</span>
+						</div>
+						<h3 class="mt-3 font-bold text-text-primary text-lg">{c.title}</h3>
+						<p class="mt-2 text-sm leading-relaxed text-text-muted">{c.desc}</p>
+						
+						<ul class="mt-4 space-y-2">
+							{c.bullets.map((b) => (
+								<li class="flex items-start gap-2.5 text-xs text-text-muted leading-relaxed">
+									<svg class="h-3.5 w-3.5 shrink-0 text-support-blue mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
+									</svg>
+									<span>{b}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<Footer />
+</Layout>
