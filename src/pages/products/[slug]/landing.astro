@@ -1,0 +1,75 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import LandingHero from '../../../components/landing/LandingHero.astro';
+import FeatureGrid from '../../../components/landing/FeatureGrid.astro';
+import HowItWorks from '../../../components/landing/HowItWorks.astro';
+import SectionHeading from '../../../components/SectionHeading.astro';
+import FaqAccordion from '../../../components/FaqAccordion.astro';
+import CtaSection from '../../../components/CtaSection.astro';
+import RelatedProducts from '../../../components/RelatedProducts.astro';
+import { products, ORG_URL } from '../../../components/products';
+
+export function getStaticPaths() {
+	return products.map((product) => ({
+		params: { slug: product.slug },
+		props: { product }
+	}));
+}
+
+const { product } = Astro.props;
+
+const ctaPrimary = product.repoUrl
+	? { label: 'View source on GitHub', href: product.repoUrl, external: true }
+	: { label: 'Browse the org', href: ORG_URL, external: true };
+---
+
+<Layout
+	title={`${product.name} — ${product.landingHeadline}`}
+	description={product.landingSubheadline}
+	schemaType="software"
+	product={product}
+>
+	<Nav />
+
+	<!-- Hero: full-width with Motion entrance animations -->
+	<LandingHero product={product} />
+
+	<!-- Feature bento grid -->
+	<FeatureGrid featureCards={product.featureCards} accent={product.accent} />
+
+	<!-- How it works numbered steps -->
+	<HowItWorks steps={product.steps} accent={product.accent} />
+
+	<!-- FAQ -->
+	<section class="mx-auto max-w-4xl border-t border-border px-5 py-14 sm:px-6">
+		<SectionHeading
+			eyebrow="FAQ"
+			title={`Questions about ${product.name}`}
+			subtitle="The essentials on access, setup, and how it works."
+		/>
+		<div class="mt-8">
+			<FaqAccordion faqs={product.faqs} />
+		</div>
+	</section>
+
+	<!-- CTA band -->
+	<CtaSection
+		title={`Ready to try ${product.name}?`}
+		body={
+			product.status === 'Open Source'
+				? 'Free, open-source, and self-hostable. Clone it, run it, and contribute back.'
+				: product.status === 'Free + Pro'
+				? 'Free to start, with an optional Pro tier for unlimited usage. No credit card required.'
+				: 'Currently in limited-access early preview — request access to be among the first.'
+		}
+		primary={ctaPrimary}
+		secondary={{ label: 'All products', href: '/products' }}
+	/>
+
+	<!-- Related products -->
+	<RelatedProducts currentSlug={product.slug} />
+
+	<Footer />
+</Layout>
