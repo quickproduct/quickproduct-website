@@ -1,0 +1,50 @@
+---
+// Bento-style feature grid for marketing landing pages.
+// First card spans 2 columns on desktop (lg) as the "anchor" card.
+// All cards use .reveal for staggered scroll-reveal (defined in global.css).
+import type { ProductFeatureCard } from '../products';
+import SectionHeading from '../SectionHeading.astro';
+
+interface Props {
+	featureCards: ProductFeatureCard[];
+	accent: string;
+}
+
+const { featureCards, accent } = Astro.props;
+---
+
+<section class="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
+	<SectionHeading
+		eyebrow="Features"
+		title="Everything you need, nothing you don't."
+		subtitle="Built to be lean, useful, and easy to extend — open-source at its core."
+		align="center"
+	/>
+
+	<div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+		{featureCards.map((card, i) => (
+			<div
+				class={`reveal qp-card group relative flex flex-col gap-4 p-6 transition-all ${i === 0 ? 'lg:col-span-2' : ''}`}
+				data-delay={i * 70}
+			>
+				<!-- Icon circle -->
+				<div class={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${accent} p-0.5 shadow-sm`}>
+					<div class="flex h-full w-full items-center justify-center rounded-[10px] bg-surface text-text-primary group-hover:bg-transparent group-hover:text-white transition-all duration-200">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d={card.icon} />
+						</svg>
+					</div>
+				</div>
+
+				<!-- Content -->
+				<div class="flex flex-col gap-2">
+					<h3 class={`font-bold tracking-tight text-text-primary ${i === 0 ? 'text-xl' : 'text-base'}`}>{card.title}</h3>
+					<p class={`leading-relaxed text-text-muted ${i === 0 ? 'text-sm sm:text-base' : 'text-sm'}`}>{card.description}</p>
+				</div>
+
+				<!-- Subtle gradient accent line at bottom on hover -->
+				<div class={`absolute bottom-0 left-0 right-0 h-0.5 rounded-b-xl bg-gradient-to-r ${accent} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}></div>
+			</div>
+		))}
+	</div>
+</section>

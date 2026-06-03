@@ -8,6 +8,18 @@ export interface ProductFaq {
 	a: string;
 }
 
+export interface ProductFeatureCard {
+	/** SVG path data (24x24 viewBox, stroke-based) for the feature icon. */
+	icon: string;
+	title: string;
+	description: string;
+}
+
+export interface ProductStep {
+	title: string;
+	description: string;
+}
+
 export interface Product {
 	/** Display name shown on cards and headings. */
 	name: string;
@@ -41,6 +53,14 @@ export interface Product {
 	demoUrl?: string;
 	/** Frequently asked questions for the detail page. */
 	faqs: ProductFaq[];
+	/** Punchy marketing headline for the dedicated landing page (≤8 words). */
+	landingHeadline: string;
+	/** One-to-two sentence supporting subheadline for the landing hero. */
+	landingSubheadline: string;
+	/** Rich feature cards for the landing page bento grid (4–6 cards). */
+	featureCards: ProductFeatureCard[];
+	/** How-it-works numbered steps for the landing page (3–5 steps). */
+	steps: ProductStep[];
 }
 
 export const products: Product[] = [
@@ -84,6 +104,50 @@ export const products: Product[] = [
 				q: 'Can I contribute features?',
 				a: 'Absolutely — issues and pull requests are welcome on GitHub. See the CONTRIBUTING guide in the repo to get started.'
 			}
+		],
+		landingHeadline: 'Your entire interview pipeline, finally organised.',
+		landingSubheadline:
+			'Stop juggling spreadsheets and sticky notes. QuickPrep tracks every application, surfaces prep checklists, and sends you reminders — so you show up sharp to every round.',
+		featureCards: [
+			{
+				icon: 'M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
+				title: 'Gmail auto-import',
+				description: 'Connect Gmail once and AI extracts company, role, date, and interviewer from every interview email automatically.'
+			},
+			{
+				icon: 'M8 7V3m8 4V3M3 11h18M5 5h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2z',
+				title: 'Conflict-free calendar',
+				description: 'A visual calendar shows all your rounds with automatic conflict detection — no double-bookings, no surprises.'
+			},
+			{
+				icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+				title: 'Prep checklists',
+				description: 'Per-interview checklists and notes so you research the company, prepare questions, and walk in confident every time.'
+			},
+			{
+				icon: 'M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9',
+				title: 'Smart reminders',
+				description: 'Timely email reminders before each round — configurable lead times so nothing slips through when you\'re deep in work.'
+			},
+			{
+				icon: 'M5 12h14M12 5l7 7-7 7',
+				title: 'Self-hostable',
+				description: 'One Docker command and QuickPrep runs on your own infrastructure. Your data stays yours — no accounts, no subscriptions.'
+			}
+		],
+		steps: [
+			{
+				title: 'Add your interviews',
+				description: 'Connect Gmail for auto-import or add interviews manually. QuickPrep extracts company, role, date, and round from your emails.'
+			},
+			{
+				title: 'Prep with context',
+				description: 'Each interview card has a checklist, notes, and the full email thread — everything you need in one place before the call.'
+			},
+			{
+				title: 'Get reminded, show up sharp',
+				description: 'Configurable email reminders fire before each round. Check your calendar, review notes, and walk in ready.'
+			}
 		]
 	},
 	{
@@ -124,6 +188,50 @@ export const products: Product[] = [
 			{
 				q: 'Do you store my resume?',
 				a: 'Processing is request-scoped; you control what you upload and can export and delete your reports. See the repo for data-handling details.'
+			}
+		],
+		landingHeadline: 'Beat the ATS. Land the interview.',
+		landingSubheadline:
+			'Upload your resume, paste a job description, and get an instant 0–100 ATS score with a full breakdown of missing keywords, formatting issues, and AI-powered bullet rewrites.',
+		featureCards: [
+			{
+				icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+				title: 'Instant ATS score',
+				description: 'Get a 0–100 score in seconds with a breakdown by keyword match, formatting, and readability — no guessing required.'
+			},
+			{
+				icon: 'M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A2 2 0 013 12V7a4 4 0 014-4z',
+				title: 'Keyword gap analysis',
+				description: 'See exactly which keywords the job description requires that your resume is missing, ranked by importance to the role.'
+			},
+			{
+				icon: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+				title: 'Formatting detection',
+				description: 'ATS parsers choke on tables, headers, and special characters. QuickATS flags every formatting issue before it costs you the screening.'
+			},
+			{
+				icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
+				title: 'AI bullet rewrites',
+				description: 'Weak bullet points get rewritten by AI to lead with action verbs, quantify impact, and match the language of the target role.'
+			},
+			{
+				icon: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4',
+				title: 'Export full report',
+				description: 'Download a detailed PDF report with your score breakdown, keyword gaps, and rewrite suggestions to share with your career coach.'
+			}
+		],
+		steps: [
+			{
+				title: 'Upload or paste your resume',
+				description: 'Drop a PDF or DOCX file, or paste your resume text directly into the editor. No account needed for the first scan.'
+			},
+			{
+				title: 'Paste the job description',
+				description: 'Copy the full job posting into QuickATS. The AI parses both documents and runs a deep keyword and semantic match.'
+			},
+			{
+				title: 'Get your score and fix it',
+				description: 'Review your 0–100 ATS score, see the keyword gaps, accept or reject AI bullet rewrites, and export the improved resume.'
 			}
 		]
 	},
@@ -166,6 +274,50 @@ export const products: Product[] = [
 				q: 'Is the source code available?',
 				a: 'QuickGPT is open-source and self-hostable; the public repository is being prepared and will be linked here soon.'
 			}
+		],
+		landingHeadline: 'Your private AI that knows your data.',
+		landingSubheadline:
+			'Ingest your documents, chat with grounded answers, and get cited sources — running entirely on your own machine with local Ollama models or Groq Cloud.',
+		featureCards: [
+			{
+				icon: 'M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z',
+				title: 'Grounded RAG chat',
+				description: 'Every answer cites the exact source document and page — no hallucinations, no guessing, just answers you can trust.'
+			},
+			{
+				icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+				title: 'Workspace organisation',
+				description: 'Group documents into workspaces per project, client, or topic. Each workspace has its own index and chat history.'
+			},
+			{
+				icon: 'M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z',
+				title: 'Multi-format ingestion',
+				description: 'Drag in PDFs, DOCX, TXT, and Markdown files. QuickGPT chunks, embeds, and indexes them automatically.'
+			},
+			{
+				icon: 'M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2v-4M9 21H5a2 2 0 01-2-2v-4m0 0h18',
+				title: 'Model flexibility',
+				description: 'Switch between local Ollama models (llama3, mistral) for full privacy and Groq Cloud for faster responses — per workspace.'
+			},
+			{
+				icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+				title: 'Fully local & private',
+				description: 'No data leaves your machine when using Ollama. Embeddings, inference, and storage all happen locally in pgvector.'
+			}
+		],
+		steps: [
+			{
+				title: 'Create a workspace',
+				description: 'Organise your documents into a workspace — one per project, client, or topic. Name it and start ingesting.'
+			},
+			{
+				title: 'Ingest your documents',
+				description: 'Drop in PDFs, DOCX, TXT, or Markdown. QuickGPT chunks each file, generates embeddings, and indexes it in pgvector.'
+			},
+			{
+				title: 'Chat with cited answers',
+				description: 'Ask anything. The RAG pipeline retrieves the most relevant chunks and feeds them to the model, which answers with source citations.'
+			}
 		]
 	},
 	{
@@ -206,6 +358,50 @@ export const products: Product[] = [
 			{
 				q: 'Is it open-source?',
 				a: 'Yes, MIT-licensed and self-hostable. Deploy it via the Docker command above or build from source.'
+			}
+		],
+		landingHeadline: 'Your entire server, in one dashboard.',
+		landingSubheadline:
+			'Monitor Docker containers, Compose stacks, and Kubernetes clusters in real time — from a single lightweight Go binary with near-zero overhead on your VPS.',
+		featureCards: [
+			{
+				icon: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+				title: 'Real-time metrics',
+				description: 'CPU, memory, disk, and network stats update live for every container and pod — no refresh, no delay.'
+			},
+			{
+				icon: 'M5 12h14M12 5l7 7-7 7',
+				title: 'Container lifecycle',
+				description: 'Start, stop, restart, and remove Docker containers and Kubernetes pods directly from the dashboard — no SSH required.'
+			},
+			{
+				icon: 'M4 6h16M4 10h16M4 14h16M4 18h16',
+				title: 'Live log streaming',
+				description: 'Tail logs from any container or pod in real time over WebSockets — colour-coded, filterable, and searchable.'
+			},
+			{
+				icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+				title: 'Near-zero overhead',
+				description: 'Compiled as a single Go binary, QuickPulse uses minimal CPU and memory so it never impacts the services it watches.'
+			},
+			{
+				icon: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
+				title: 'Docker + Kubernetes',
+				description: 'One panel for standalone Docker containers, Compose stacks, and Kubernetes clusters — switch contexts without leaving the tab.'
+			}
+		],
+		steps: [
+			{
+				title: 'Deploy QuickPulse',
+				description: 'Run the single Docker command, mounting the Docker socket. QuickPulse starts in seconds and discovers all running containers immediately.'
+			},
+			{
+				title: 'Connect your clusters',
+				description: 'Point QuickPulse at your Kubernetes API and it pulls in nodes, pods, and workloads automatically — no agent required on each node.'
+			},
+			{
+				title: 'Monitor and control',
+				description: 'Watch live metrics, tail logs, and manage container lifecycle from the Svelte dashboard — all over a secure WebSocket connection.'
 			}
 		]
 	},
@@ -248,6 +444,45 @@ export const products: Product[] = [
 				q: 'Is the code public?',
 				a: 'The repository is available on GitHub; managed hosting is gated to the early-access preview for now.'
 			}
+		],
+		landingHeadline: 'Microservices in minutes, not months.',
+		landingSubheadline:
+			'Provision, configure, and operate production-grade microservices from a single CLI command, MCP server, or web dashboard — without the infrastructure boilerplate.',
+		featureCards: [
+			{
+				icon: 'M13 10V3L4 14h7v7l9-11h-7z',
+				title: 'One-command provision',
+				description: 'Run a single CLI command to spin up a fully configured, production-grade microservice. No YAML, no Helm charts, no waiting.'
+			},
+			{
+				icon: 'M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+				title: 'Scriptable Go CLI',
+				description: 'The Go CLI is fully scriptable — pipe it into CI pipelines, shell scripts, or automation workflows with predictable exit codes.'
+			},
+			{
+				icon: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+				title: 'MCP server for AI agents',
+				description: 'An MCP-compatible server lets LLM coding agents provision and manage services programmatically — agentic DevOps, out of the box.'
+			},
+			{
+				icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z',
+				title: 'Web dashboard',
+				description: 'A React console shows active cluster state, service health, and configuration — for teams who prefer clicks over commands.'
+			}
+		],
+		steps: [
+			{
+				title: 'Install the CLI',
+				description: 'Run `npx -y quickspin@latest init` to install the CLI and authenticate. Ready in under 30 seconds.'
+			},
+			{
+				title: 'Provision a service',
+				description: 'Run `quickspin up <service>` to provision a fully configured microservice with production defaults — networking, storage, and observability included.'
+			},
+			{
+				title: 'Configure and observe',
+				description: 'Use the CLI, MCP server, or dashboard to configure scaling, inspect logs, and manage your services as your product grows.'
+			}
 		]
 	},
 	{
@@ -288,6 +523,50 @@ export const products: Product[] = [
 			{
 				q: 'Can I see what was sent?',
 				a: 'The Next.js dashboard gives you full send history, webhook tracking, and pipeline observability for every application.'
+			}
+		],
+		landingHeadline: 'Apply to hundreds of jobs while you sleep.',
+		landingSubheadline:
+			'QuickHunt scrapes job boards, finds HR emails, writes personalised cover letters with AI, and sends your application — all automatically, with full observability in a Next.js dashboard.',
+		featureCards: [
+			{
+				icon: 'M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z',
+				title: 'Multi-portal scraping',
+				description: 'Continuously scrapes Naukri, Indeed, Glassdoor, and more for jobs matching your criteria — fresh listings, automatically queued.'
+			},
+			{
+				icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z',
+				title: 'HR email discovery',
+				description: 'Finds and verifies the hiring manager or HR email for each listing — so your application lands in a real inbox, not an ATS void.'
+			},
+			{
+				icon: 'M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z',
+				title: 'Personalised cover letters',
+				description: 'Each cover letter is generated by Groq against the specific job description and your profile — never the same letter twice.'
+			},
+			{
+				icon: 'M12 19l9 2-9-18-9 18 9-2zm0 0v-8',
+				title: 'Automated sending',
+				description: 'Sends applications on your behalf with configurable rate limits and cooldowns — respecting portal ToS while maximising reach.'
+			},
+			{
+				icon: 'M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
+				title: 'Full observability',
+				description: 'The Next.js dashboard shows every application sent, email opened, reply received, and webhook event — a complete pipeline audit trail.'
+			}
+		],
+		steps: [
+			{
+				title: 'Configure your profile',
+				description: 'Set your target role, skills, location preferences, and upload your resume. QuickHunt uses this as the base for every cover letter.'
+			},
+			{
+				title: 'Let QuickHunt scrape and match',
+				description: 'Celery workers scrape configured portals, filter by your criteria, and discover HR emails — all in the background while you focus elsewhere.'
+			},
+			{
+				title: 'Review and watch applications go',
+				description: 'Approve the queue or set auto-send, then watch the dashboard as applications go out, emails get tracked, and replies come in.'
 			}
 		]
 	}

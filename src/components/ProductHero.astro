@@ -63,6 +63,17 @@ const { product } = Astro.props;
 					<span class="qp-chip ml-1">Coming soon</span>
 				</span>
 			)}
+
+			<!-- Dedicated marketing landing page -->
+			<a
+				href={`/products/${product.slug}/landing`}
+				class="inline-flex items-center gap-2 rounded-xl border border-support-blue/30 bg-support-blue/5 px-5 py-2.5 text-sm font-semibold text-support-blue hover:bg-support-blue hover:text-white transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-support-blue"
+			>
+				<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M5 3l14 9-14 9V3z" />
+				</svg>
+				View landing page
+			</a>
 		</div>
 	</div>
 </section>

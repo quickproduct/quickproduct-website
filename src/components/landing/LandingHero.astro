@@ -1,0 +1,113 @@
+---
+// Full-width marketing hero for dedicated product landing pages.
+// Animates in with the Motion library on page load; respects prefers-reduced-motion.
+import type { Product } from '../products';
+import { STATUS_BADGE, ORG_URL } from '../products';
+import InstallCommand from '../InstallCommand.astro';
+
+interface Props {
+	product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<section class="lp-hero relative overflow-hidden px-5 pt-20 pb-16 sm:px-6 sm:pt-28 sm:pb-24">
+	<!-- Layered background: dot grid + radial accent glow -->
+	<div class="qp-dotgrid pointer-events-none absolute inset-0 z-0"></div>
+	<div class="lp-hero-glow pointer-events-none absolute inset-0 z-0" style={`--accent-from: var(--lp-accent-from); --accent-to: var(--lp-accent-to);`}></div>
+
+	<div class="relative z-10 mx-auto max-w-5xl">
+		<!-- Back breadcrumb -->
+		<a
+			href={`/products/${product.slug}`}
+			class="lp-fade-el inline-flex items-center gap-1.5 text-sm text-text-muted transition-colors hover:text-brand-red rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+			style="opacity:0"
+		>
+			<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+			Back to overview
+		</a>
+
+		<!-- Hero badge + headline -->
+		<div class="mt-10 flex flex-col items-start gap-4">
+			<div class="lp-fade-el flex flex-wrap items-center gap-2.5" style="opacity:0">
+				<span class={`badge ${STATUS_BADGE[product.status]}`}>{product.status}</span>
+				<span class="qp-chip">{product.category}</span>
+				{product.alias && <span class="qp-chip text-text-muted">aka {product.alias}</span>}
+			</div>
+
+			<!-- Large icon -->
+			<div class={`lp-fade-el flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br ${product.accent} text-white shadow-xl`} style="opacity:0">
+				<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d={product.icon} />
+				</svg>
+			</div>
+
+			<h1 class="lp-fade-el max-w-3xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-text-primary sm:text-5xl lg:text-6xl" style="opacity:0">
+				{product.landingHeadline}
+			</h1>
+
+			<p class="lp-fade-el max-w-2xl text-pretty text-base leading-relaxed text-text-muted sm:text-lg" style="opacity:0">
+				{product.landingSubheadline}
+			</p>
+		</div>
+
+		<!-- CTAs -->
+		<div class="lp-fade-el mt-10 flex flex-wrap items-center gap-3.5" style="opacity:0">
+			{product.repoUrl ? (
+				<a href={product.repoUrl} target="_blank" rel="noopener noreferrer"
+					class="inline-flex items-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" /></svg>
+					View source
+				</a>
+			) : (
+				<span class="inline-flex items-center gap-2 rounded-xl border border-border bg-bg-soft px-6 py-3 text-sm font-semibold text-text-muted cursor-not-allowed select-none" aria-disabled="true">
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49l-.01-1.7c-2.78.62-3.37-1.21-3.37-1.21-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.85.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9l-.01 2.82c0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" /></svg>
+					View source <span class="qp-chip ml-1">Coming soon</span>
+				</span>
+			)}
+			<a href="#install" class="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-6 py-3 text-sm font-semibold text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+				Quick install
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+			</a>
+		</div>
+
+		<!-- Install command (anchored) -->
+		<div class="lp-fade-el mt-12" id="install" style="opacity:0">
+			<p class="mb-3 text-xs font-semibold uppercase tracking-wider text-text-muted">Quick install</p>
+			<InstallCommand command={product.install} />
+		</div>
+	</div>
+</section>
+
+<style>
+	.lp-hero-glow {
+		background: radial-gradient(ellipse 80% 60% at 50% -20%, var(--lp-glow-color, rgba(99,102,241,0.12)), transparent 70%);
+	}
+</style>
+
+<script>
+	import { animate } from 'motion';
+
+	function setupLandingHero() {
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const els = document.querySelectorAll<HTMLElement>('.lp-fade-el');
+		if (!els.length) return;
+
+		if (reduce) {
+			els.forEach((el) => { el.style.opacity = '1'; });
+			return;
+		}
+
+		// Staggered entrance: each element enters 90ms after the previous
+		els.forEach((el, i) => {
+			animate(
+				el,
+				{ opacity: [0, 1], y: [28, 0] },
+				{ delay: i * 0.09, duration: 0.65, easing: [0.16, 1, 0.3, 1] }
+			);
+		});
+	}
+
+	document.addEventListener('astro:page-load', setupLandingHero);
+</script>
