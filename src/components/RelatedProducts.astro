@@ -1,0 +1,20 @@
+---
+import ProductCard from './ProductCard.astro';
+import SectionHeading from './SectionHeading.astro';
+import { products } from './products';
+
+interface Props {
+	currentSlug: string;
+	limit?: number;
+}
+
+const { currentSlug, limit = 3 } = Astro.props;
+const related = products.filter((p) => p.slug !== currentSlug).slice(0, limit);
+---
+
+<section class="mx-auto max-w-7xl border-t border-border px-5 py-16 sm:px-6">
+	<SectionHeading title="More from QuickProduct" subtitle="Explore the rest of the ecosystem — career, AI, and DevOps tools built in the open." />
+	<div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+		{related.map((p, i) => <ProductCard product={p} delay={i * 60} />)}
+	</div>
+</section>

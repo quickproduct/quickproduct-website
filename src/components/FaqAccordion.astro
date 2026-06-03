@@ -1,0 +1,39 @@
+---
+import type { ProductFaq } from './products';
+
+interface Props {
+	faqs: ProductFaq[];
+}
+
+const { faqs } = Astro.props;
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: faqs.map((f) => ({
+		'@type': 'Question',
+		name: f.q,
+		acceptedAnswer: { '@type': 'Answer', text: f.a }
+	}))
+};
+---
+
+<div class="space-y-3">
+	{faqs.map((faq) => (
+		<details class="qp-card group p-0 overflow-hidden">
+			<summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm font-semibold text-text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red rounded-xl">
+				<span>{faq.q}</span>
+				<svg class="h-4 w-4 shrink-0 text-text-muted transition-transform duration-200 group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+			</summary>
+			<p class="px-5 pb-5 -mt-1 text-sm leading-relaxed text-text-muted">{faq.a}</p>
+		</details>
+	))}
+</div>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+<style>
+	/* Hide the default disclosure triangle across browsers. */
+	details > summary::-webkit-details-marker { display: none; }
+	details > summary { list-style: none; }
+</style>

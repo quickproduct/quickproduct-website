@@ -1,0 +1,40 @@
+---
+// Reusable call-to-action band. Used on product detail pages (and reusable
+// anywhere a primary/secondary CTA pair is needed).
+interface CtaLink {
+	label: string;
+	href: string;
+	external?: boolean;
+}
+
+interface Props {
+	title: string;
+	body: string;
+	primary: CtaLink;
+	secondary?: CtaLink;
+}
+
+const { title, body, primary, secondary } = Astro.props;
+const ext = (l?: CtaLink) => (l?.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+---
+
+<section class="relative px-5 py-16 sm:px-6">
+	<div class="qp-card reveal relative mx-auto max-w-5xl overflow-hidden p-10 text-center sm:p-14 border border-border">
+		<div class="qp-dotgrid pointer-events-none absolute inset-0"></div>
+		<div class="relative z-10">
+			<h2 class="text-2xl font-bold tracking-tight text-text-primary sm:text-3xl">{title}</h2>
+			<p class="mx-auto mt-3 max-w-xl text-text-muted text-sm sm:text-base">{body}</p>
+			<div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+				<a href={primary.href} {...ext(primary)} class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-red px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-brand-red-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+					{primary.label}
+					<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
+				</a>
+				{secondary && (
+					<a href={secondary.href} {...ext(secondary)} class="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-surface px-6 py-3 text-sm font-semibold text-text-primary hover:bg-bg-soft transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red">
+						{secondary.label}
+					</a>
+				)}
+			</div>
+		</div>
+	</div>
+</section>
