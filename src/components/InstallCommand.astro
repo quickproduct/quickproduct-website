@@ -1,0 +1,70 @@
+---
+// Terminal-styled quick-install command with a copy-to-clipboard button.
+// Self-contained: the script binds every .qp-install-copy on the page and
+// re-runs on astro:page-load (ClientRouter view transitions).
+interface Props {
+	command: string;
+	label?: string;
+}
+
+const { command, label = 'quick-install' } = Astro.props;
+---
+
+<div class="qp-card bg-surface border border-border max-w-2xl overflow-hidden shadow-sm">
+	<div class="flex items-center justify-between px-4 py-2.5 border-b border-border bg-bg-soft select-none">
+		<div class="flex items-center gap-1.5">
+			<span class="h-2.5 w-2.5 rounded-full bg-brand-red/70"></span>
+			<span class="h-2.5 w-2.5 rounded-full bg-support-blue/60"></span>
+			<span class="h-2.5 w-2.5 rounded-full bg-text-muted/40"></span>
+		</div>
+		<span class="text-[10px] font-mono text-text-muted uppercase tracking-widest">{label}</span>
+	</div>
+	<div class="p-4 flex items-center justify-between gap-4 font-mono text-xs text-text-primary leading-relaxed bg-bg-soft/20">
+		<code class="break-all select-all font-mono font-medium text-text-primary">{command}</code>
+		<button
+			class="qp-install-copy flex items-center gap-1 px-3 py-1.5 text-[11px] font-semibold text-text-muted hover:text-text-primary bg-surface border border-border hover:border-brand-red/30 rounded-lg transition-all cursor-pointer select-none shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red"
+			data-command={command}
+			aria-label="Copy install command"
+		>
+			<span class="copy-text">Copy</span>
+			<svg class="copy-icon" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+				<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+				<path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+			</svg>
+			<svg class="check-icon hidden text-emerald-600" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+			</svg>
+		</button>
+	</div>
+</div>
+
+<script>
+	function setupInstallCopy() {
+		const buttons = document.querySelectorAll<HTMLButtonElement>('.qp-install-copy');
+		buttons.forEach((btn) => {
+			if (btn.dataset.copyBound) return;
+			btn.dataset.copyBound = '1';
+			btn.addEventListener('click', () => {
+				const cmd = btn.getAttribute('data-command') || '';
+				navigator.clipboard.writeText(cmd).then(() => {
+					const copyText = btn.querySelector('.copy-text');
+					const copyIcon = btn.querySelector('.copy-icon');
+					const checkIcon = btn.querySelector('.check-icon');
+					if (!copyText || !copyIcon || !checkIcon) return;
+					copyText.textContent = 'Copied!';
+					copyIcon.classList.add('hidden');
+					checkIcon.classList.remove('hidden');
+					btn.classList.add('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-700');
+					setTimeout(() => {
+						copyText.textContent = 'Copy';
+						copyIcon.classList.remove('hidden');
+						checkIcon.classList.add('hidden');
+						btn.classList.remove('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-700');
+					}, 2000);
+				}).catch((err) => console.error('Failed to copy to clipboard', err));
+			});
+		});
+	}
+
+	document.addEventListener('astro:page-load', setupInstallCopy);
+</script>

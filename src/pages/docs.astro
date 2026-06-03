@@ -89,7 +89,7 @@ const coreGuides = [
 
 services:
   quickprep:
-    image: surajshetty/quickprep:latest
+    image: quickproduct/quickprep:latest
     ports:
       - "8080:80"
     volumes:
@@ -98,7 +98,7 @@ services:
       - NODE_ENV=production
 
   quickats:
-    image: surajshetty/quickats:latest
+    image: quickproduct/quickats:latest
     ports:
       - "8000:8000"
     environment:

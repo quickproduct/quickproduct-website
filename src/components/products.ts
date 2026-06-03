@@ -1,5 +1,13 @@
 export type ProductStatus = 'Open Source' | 'Free + Pro' | 'Limited Access';
 
+/** GitHub organisation that hosts every QuickProduct repository. */
+export const ORG_URL = 'https://github.com/quickproduct';
+
+export interface ProductFaq {
+	q: string;
+	a: string;
+}
+
 export interface Product {
 	/** Display name shown on cards and headings. */
 	name: string;
@@ -23,8 +31,16 @@ export interface Product {
 	stack: string[];
 	/** Feature bullets for the detail page. */
 	features: string[];
-	/** Placeholder external links (wired up later). */
-	links: { repo: string; demo: string };
+	/** One-paragraph system-architecture description for the detail page. */
+	architecture: string;
+	/** Quick-install / quick-start command shown in the hero terminal. */
+	install: string;
+	/** Full GitHub repo URL. Omitted when no public repo exists yet. */
+	repoUrl?: string;
+	/** Live demo URL. Omitted while the demo is still "coming soon". */
+	demoUrl?: string;
+	/** Frequently asked questions for the detail page. */
+	faqs: ProductFaq[];
 }
 
 export const products: Product[] = [
@@ -47,7 +63,28 @@ export const products: Product[] = [
 			'Email reminders so you never miss a round',
 			'Self-hostable via Docker Compose'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'Built with Symfony 7 for an enterprise backend with domain-driven structure, routing, and job events. Employs a React UI for single-page responsiveness, Celery/Redis for scheduling, and Groq integrations to extract email details into PostgreSQL schemas.',
+		install: 'docker run -d --name quickprep -p 8080:80 -v quickprep_data:/app/data quickproduct/quickprep:latest',
+		repoUrl: 'https://github.com/quickproduct/quick-plan',
+		faqs: [
+			{
+				q: 'Is QuickPrep free to use?',
+				a: 'Yes. QuickPrep is fully open-source under the MIT license and free to self-host — clone it, run it, and contribute back.'
+			},
+			{
+				q: 'How do I run it locally?',
+				a: 'Run the Docker command above, or clone the repo and start it with Docker Compose. A self-host guide lives in the repository README.'
+			},
+			{
+				q: 'Does the Gmail import read all my email?',
+				a: 'No. It only parses messages you point it at to extract interview details (company, role, time), and you can also add interviews manually without connecting Gmail at all.'
+			},
+			{
+				q: 'Can I contribute features?',
+				a: 'Absolutely — issues and pull requests are welcome on GitHub. See the CONTRIBUTING guide in the repo to get started.'
+			}
+		]
 	},
 	{
 		name: 'QuickATS',
@@ -67,7 +104,28 @@ export const products: Product[] = [
 			'AI bullet rewrites to strengthen impact',
 			'PDF/DOCX upload and exportable reports — first scan free'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'Engineered as a FastAPI microservice utilising LangGraph to design and supervise step-by-step resume-parsing agents. Resumes are indexed in pgvector and matched against job descriptions using cosine-similarity keyword search.',
+		install: 'docker run -d --name quickats -p 8000:8000 -e GROQ_API_KEY=your_key_here quickproduct/quickats:latest',
+		repoUrl: 'https://github.com/quickproduct/quick-ats',
+		faqs: [
+			{
+				q: 'Is QuickATS free?',
+				a: 'Your first scan is free. A Pro tier unlocks unlimited scans, full reports, and AI bullet rewrites. You can also self-host the open code.'
+			},
+			{
+				q: 'What file formats can I upload?',
+				a: 'PDF and DOCX uploads are supported, or you can paste raw resume text directly.'
+			},
+			{
+				q: 'How is the ATS score calculated?',
+				a: 'Your resume is parsed and matched against the target job description using keyword coverage, formatting checks, and semantic similarity to produce a 0–100 score with a breakdown.'
+			},
+			{
+				q: 'Do you store my resume?',
+				a: 'Processing is request-scoped; you control what you upload and can export and delete your reports. See the repo for data-handling details.'
+			}
+		]
 	},
 	{
 		name: 'QuickGPT',
@@ -87,7 +145,28 @@ export const products: Product[] = [
 			'Switch between Groq Cloud and local Ollama models',
 			'Local-first and self-hostable for full privacy'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'Designed for strict data privacy. Runs a local FastAPI RAG backend with Ollama for offline embeddings and LLM inference, stores document vector embeddings locally in pgvector, and caches chat histories in Redis.',
+		install: 'docker run -d --name quickgpt -p 3000:3000 -v quickgpt_index:/index quickproduct/quickgpt:latest',
+		// No public repository yet — "View source" renders as "Coming soon".
+		faqs: [
+			{
+				q: 'Is my data sent to the cloud?',
+				a: 'Not unless you choose a cloud model. QuickGPT is local-first: with Ollama, embeddings and inference run entirely on your machine, and documents are indexed locally in pgvector.'
+			},
+			{
+				q: 'Which models can I use?',
+				a: 'You can switch between local Ollama models for full privacy and Groq Cloud for speed, per workspace.'
+			},
+			{
+				q: 'What documents can it ingest?',
+				a: 'PDF, DOCX, TXT, and Markdown today, organised into workspaces with instant semantic search.'
+			},
+			{
+				q: 'Is the source code available?',
+				a: 'QuickGPT is open-source and self-hostable; the public repository is being prepared and will be linked here soon.'
+			}
+		]
 	},
 	{
 		name: 'QuickPulse',
@@ -107,7 +186,28 @@ export const products: Product[] = [
 			'Near-zero resource overhead on your VPS',
 			'Single self-hosted binary, deployed via Docker'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'A lightweight Go binary daemon designed for near-zero CPU/memory overhead on host VPS deployments. Interacts directly with the Docker engine socket and Kubernetes metrics APIs, streaming real-time statistics to a Svelte frontend via secure WebSockets.',
+		install: 'docker run -d --name quickpulse -p 9000:9000 -v /var/run/docker.sock:/var/run/docker.sock quickproduct/quickpulse:latest',
+		repoUrl: 'https://github.com/quickproduct/quick-pulse',
+		faqs: [
+			{
+				q: 'How much overhead does it add to my VPS?',
+				a: 'Near zero. QuickPulse ships as a single lightweight Go binary built specifically for minimal CPU and memory footprint.'
+			},
+			{
+				q: 'Does it support Kubernetes as well as Docker?',
+				a: 'Yes — it monitors and manages standalone Docker containers, Compose stacks, and Kubernetes clusters from one panel.'
+			},
+			{
+				q: 'How do logs stream in real time?',
+				a: 'Logs and metrics are pushed to the Svelte dashboard over secure WebSockets, so you get live tailing without refreshing.'
+			},
+			{
+				q: 'Is it open-source?',
+				a: 'Yes, MIT-licensed and self-hostable. Deploy it via the Docker command above or build from source.'
+			}
+		]
 	},
 	{
 		name: 'QuickSpin',
@@ -127,7 +227,28 @@ export const products: Product[] = [
 			'Opinionated, production-grade defaults',
 			'Currently in limited-access early preview'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'A cloud orchestration engine composed of a robust Go command-line tool, a Model Context Protocol (MCP) server that empowers LLM coding agents to spawn microservices, and a React console showing active cluster state.',
+		install: 'npx -y quickspin@latest init',
+		repoUrl: 'https://github.com/quickproduct/quick-spin',
+		faqs: [
+			{
+				q: 'How do I get access?',
+				a: 'QuickSpin is in limited-access early preview. Request access via the community page and you will be onboarded as slots open up.'
+			},
+			{
+				q: 'What is the MCP server for?',
+				a: 'It exposes QuickSpin to LLM coding agents over the Model Context Protocol, so an agent can provision and operate microservices programmatically.'
+			},
+			{
+				q: 'Can I use it from CI or scripts?',
+				a: 'Yes — the Go CLI is fully scriptable, so provisioning and configuration fit cleanly into CI pipelines and automation.'
+			},
+			{
+				q: 'Is the code public?',
+				a: 'The repository is available on GitHub; managed hosting is gated to the early-access preview for now.'
+			}
+		]
 	},
 	{
 		name: 'QuickHunt',
@@ -147,7 +268,28 @@ export const products: Product[] = [
 			'Automated sending with send-history and webhook tracking',
 			'Next.js dashboard with full pipeline observability'
 		],
-		links: { repo: '#', demo: '#' }
+		architecture:
+			'An automated web-scraper worker pipeline. Employs Celery, Redis, and Playwright under FastAPI to scrape portals, extract verification data from HR contacts, draft optimised letters with Groq, and log execution details to a Next.js dashboard.',
+		install: 'docker run -d --name quickhunt -p 8000:8000 -e REDIS_URL=redis://redis:6379 quickproduct/quickhunt:latest',
+		repoUrl: 'https://github.com/quickproduct/quick-hunt',
+		faqs: [
+			{
+				q: 'How do I get access?',
+				a: 'QuickHunt is in limited-access early preview. Request access from the community page to join the rollout.'
+			},
+			{
+				q: 'Which job portals are supported?',
+				a: 'Multiple portals including Naukri, Indeed, and Glassdoor, with more added over time.'
+			},
+			{
+				q: 'Are cover letters actually personalised?',
+				a: 'Yes — each letter is generated by an LLM against the specific listing and your profile, not from a fixed template.'
+			},
+			{
+				q: 'Can I see what was sent?',
+				a: 'The Next.js dashboard gives you full send history, webhook tracking, and pipeline observability for every application.'
+			}
+		]
 	}
 ];
 
